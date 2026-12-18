@@ -9,6 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Schibsted+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
 html{color-scheme:dark;--bg:#091416;--bg2:#0d1b1e;--ink:#f1f7f6;--mut:#9cb0ae;--ac:#5fdcc6;--acink:#03201b;--ac2:#13302f;--line:#1e3235;--line2:#2f484b;--card:#0f1f22;--ok:#6ee7a0;--okbg:#0e2a1d;--bad:#ff9a90;--badbg:#321717;--ed:#060f11;--edi:#e2eeec;--gold:#f2c76a;--kw:#ff9fb2;--str:#a9e5a3;--num:#f6c177;--fn:#8cc8ff;--com:#7d9592;--sh:0 1px 0 rgba(255,255,255,.04) inset,0 18px 40px -18px rgba(0,0,0,.6);--disp:"Schibsted Grotesk","Instrument Sans",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace;scroll-padding-top:90px}
+html:not([data-skin]),html[data-skin=graphite]{--bg:#16181c;--bg2:#1b1e23;--card:#1f2227;--line:#2b2f36;--line2:#434954;--ac:#a9c7e8;--acink:#0f1c2b;--ac2:#262d37;--ed:#121418;--ink:#eceef1;--mut:#a3a9b3;--edi:#d9dde3;--gold:#d9bd86;--ok:#9fd3ae;--okbg:#1d2c25;--bad:#eba79f;--badbg:#35221f;--kw:#b9b3e6;--str:#a8cfa9;--num:#e0b78f;--fn:#a9c7e8;--com:#858d99}
 html[data-skin=royal]{--bg:#0d0c1a;--bg2:#131225;--card:#17162b;--line:#272542;--line2:#3d3a63;--ac:#ff9dbb;--acink:#2b0a18;--ac2:#2c2143;--ed:#080714;--mut:#aca9ca;--ink:#f6f4ff;--edi:#eae8fb;--kw:#ff9dbb;--str:#9fe3c0;--fn:#a5b8ff;--com:#8783a8}
 html[data-skin=gold]{--bg:#0c0c0d;--bg2:#121213;--card:#171718;--line:#29292b;--line2:#424246;--ac:#e8ca86;--acink:#1f1703;--ac2:#2a2415;--ed:#070708;--mut:#a8a8ad;--ink:#f7f6f3;--edi:#eeede9;--kw:#e8ca86;--str:#b5d6a4;--num:#f0a988;--fn:#d7d3c8;--com:#85858b}
 html[data-skin=ember]{color-scheme:light;--bg:#fff;--bg2:#faf8f7;--ink:#161211;--mut:#665e5a;--ac:#d93a10;--acink:#fff;--ac2:#fdeee8;--line:#e9e4e1;--line2:#cfc7c2;--card:#fff;--ok:#0b7a43;--okbg:#e7f7ee;--bad:#b3261e;--badbg:#fdeceb;--ed:#191412;--edi:#f5eeea;--gold:#b47b09;--kw:#ff9c7d;--com:#a1948d;--sh:0 1px 2px rgba(40,20,10,.05),0 16px 32px -20px rgba(40,20,10,.22)}
@@ -81,7 +82,7 @@ main{max-width:1280px;margin:auto;padding:52px 24px 88px}
 .phead{display:flex;gap:28px;align-items:center;flex-wrap:wrap}.phead h1{margin:0 0 .15em}.phead p{margin:0;color:var(--mut);font-size:18px}
 .strip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:40px 0 16px;border-block:1px solid var(--line)}.strip div{padding:24px 0;color:var(--mut);font-size:14px}.strip b{display:block;font:700 clamp(24px,2.8vw,36px)/1.15 var(--disp);letter-spacing:-.03em;color:var(--ink);font-variant-numeric:tabular-nums}
 .avs,.skins{display:flex;gap:10px;flex-wrap:wrap}.avs button{padding:3px;border-radius:50%;min-height:0;border:2px solid transparent;background:none}.avs button.on{border-color:var(--ink)}
-.skins{display:grid;grid-template-columns:1fr 1fr}.skins button{padding:12px;min-height:74px;border:1px solid var(--line2);text-align:start;display:flex;flex-direction:column;justify-content:space-between;font-size:14px}.skins button.on{outline:2px solid var(--ac);outline-offset:2px}.skins i{display:block;width:34px;height:8px;border-radius:9px}
+.skins{display:grid;grid-template-columns:1fr 1fr}.skins button{padding:12px;min-height:74px;border:1px solid var(--line2);text-align:start;display:flex;flex-direction:column;justify-content:space-between;font-size:14px}.skins button.on{outline:2px solid var(--ac);outline-offset:2px}.skins button:first-child{grid-column:1/-1}.skins i{display:block;width:34px;height:8px;border-radius:9px}
 .pin{font:16px "Instrument Sans",sans-serif;padding:10px 13px;border:1px solid var(--line2);border-radius:11px;background:var(--bg2);color:var(--ink);min-height:46px;width:min(320px,100%);margin-top:5px}
 .ring{display:grid;place-items:center;width:112px;height:112px;border-radius:50%;font:700 19px var(--disp);flex:none}
 .badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:34px 16px}
@@ -486,11 +487,12 @@ const LEVELS=['Newbie','Script kid','Coder','Data tinkerer','Analyst','Model tra
 
 /* ================= STATE ================= */
 const KEY='stepwise-v1';
-const FRESH=()=>({done:{},quiz:{},xp:0,days:[],best:0,drafts:{},hinted:{},badges:[],xpDay:{},prof:{name:'',av:0,skin:'midnight',goal:50}});
+const FRESH=()=>({done:{},quiz:{},xp:0,days:[],best:0,drafts:{},hinted:{},badges:[],xpDay:{},prof:{name:'',av:0,skin:'graphite',goal:50}});
 let S=FRESH();
 try{const o=JSON.parse(localStorage.getItem(KEY)||'{}');Object.assign(S,o);S.prof={...FRESH().prof,...(o.prof||{})};S.xpDay=S.xpDay||{}}catch(e){}
-const skin=()=>document.documentElement.dataset.skin=S.prof.skin;skin();
+const skin=()=>document.documentElement.dataset.skin=S.prof.skin;
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+if(!S.prof.gr){S.prof.gr=1;S.prof.skin='graphite';save()}skin();
 const ALL=T.flatMap(t=>t.L.map(l=>({...l,tr:t})));
 const cnt=s=>ALL.filter(l=>s.done[l.id]).length;
 const trackDone=(s,id)=>{const t=T.find(x=>x.id===id);return t.L.every(l=>s.done[l.id])&&s.quiz[id]!=null};
@@ -617,7 +619,7 @@ draw()}
 function roadmap(){const on=ROAD.findIndex(r=>!r.ln||!trackDone(S,r.ln));app.innerHTML=`<h1>The roadmap: zero to AI</h1><p class="lead">The common path that most free AI curricula follow. Stages 1–5 are taught on this site; stage 6 is where you go build on your own machine. Plan about an hour a day; times are rough guides.</p><div class="steps">${ROAD.map((r,i)=>`<div class="step ${i<on?'y':i===on?'on':''}"><span class="n">${i<on?IC.ck:i+1}</span><div><h3>${r.t}</h3><div class="wk">${r.w}</div></div><div><p>${r.d}</p>${r.ln?`<a href="#t-${r.ln}">Go to these lessons →</a>`:`<a href="#resources">Where to go next →</a>`}</div></div>`).join('')}</div>`}
 function resources(){app.innerHTML=`<h1>Free resources</h1><p class="lead" style="margin-bottom:48px">Hand-picked free courses, books and docs to go deeper after each stage. All free to use (Coursera: choose “audit”).</p>${RES.map(g=>`<section class="rs"><h2>${g.st}</h2><div>${g.items.map(([n,u,d])=>`<a href="${u}" target="_blank" rel="noopener"><b>${n}</b><span>${d}</span><i>${new URL(u).host.replace('www.','')}</i></a>`).join('')}</div></section>`).join('')}`}
 function badges(){const GL={first:'>_',five:'5',py:'py',data:'np',math:'∇',ml:'fit',dl:'nn',perfect:'100',nohint:'10',s3:'3d',s7:'7d',grad:'AI'};const ic=(g,id)=>`<svg viewBox="0 0 92 100" aria-hidden="true"><defs><linearGradient id="md" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe9b0"/><stop offset="1" stop-color="#d79a35"/></linearGradient></defs><path d="M46 4l39 22.500v47L46 96 7 73.500v-47z" stroke-linejoin="round" stroke-width="5" ${g?'fill="url(#md)" stroke="url(#md)"':'style="fill:var(--card);stroke:var(--line2)"'}/><path d="M46 15l29.500 17v36L46 85 16.500 68V32z" fill="none" stroke-width="1.500" ${g?'stroke="#8a5a10" opacity=".55"':'style="stroke:var(--line2)"'}/><text x="46" y="59" text-anchor="middle" font-size="26" font-weight="800" font-family="Schibsted Grotesk,sans-serif" ${g?'fill="#4a2f04"':'style="fill:var(--mut)"'}>${esc(GL[id])}</text></svg>`;
-const P=S.prof,td=S.xpDay[today()]||0,gp=Math.min(1,td/P.goal),SK=[['midnight','Midnight','#5fdcc6','#091416'],['royal','Royal','#ff9dbb','#0d0c1a'],['gold','Black gold','#e8ca86','#0c0c0d'],['ember','Ember light','#d93a10','#ffffff']];
+const P=S.prof,td=S.xpDay[today()]||0,gp=Math.min(1,td/P.goal),SK=[['graphite','Graphite','#a9c7e8','#1f2227'],['midnight','Midnight','#5fdcc6','#091416'],['royal','Royal','#ff9dbb','#0d0c1a'],['gold','Black gold','#e8ca86','#0c0c0d'],['ember','Ember light','#d93a10','#ffffff']];
 app.innerHTML=`<section class="phead">${avatar(104)}<div><h1>${esc(P.name||'Your profile')}</h1><p>Level ${lvl()+1} ${LEVELS[Math.min(lvl(),9)]}, ${150-S.xp%150} XP to Level ${lvl()+2}</p></div></section>
 <div class="strip">${[['Total XP',S.xp],['Lessons passed',`${cnt(S)}/${ALL.length}`],['Quizzes taken',Object.keys(S.quiz).length],['Day streak',streak()],['Best streak',S.best]].map(([a,b])=>`<div><b>${b}</b>${a}</div>`).join('')}</div>
 <section class="grid">
