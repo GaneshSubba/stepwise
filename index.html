@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stepwise: Python to AI</title>
+<meta name="claude:search" content="A free interactive coding course that teaches Python from zero and then moves into data science, the math behind machine learning, scikit-learn and neural networks. Learners read short lessons, write real Python in a browser editor that checks their answers, take quizzes, and earn XP, levels, streaks and badges. It looks like an online coding school with a lesson panel beside a code editor, in white, black and vermilion.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+html{color-scheme:dark;--bg:#0b1a1d;--ink:#eef6f5;--mut:#9db3b0;--ac:#3fd0b8;--acink:#04211c;--ac2:#123438;--line:#20393c;--card:#11252a;--ok:#4ade80;--okbg:#0e2c1e;--bad:#ff8a80;--badbg:#341614;--ed:#061113;--edi:#e6f2f0;--gold:#f5c451;--glow:0 0 0 1px var(--line),0 12px 32px rgba(0,0,0,.35)}
+html[data-skin=royal]{--bg:#100f26;--card:#1a1938;--line:#2c2a55;--ac:#ff8fb1;--acink:#2a0b17;--ac2:#2a2350;--ed:#0a0a1c;--mut:#aaa8d0;--edi:#ecebff}
+html[data-skin=gold]{--bg:#0f0f10;--card:#19191b;--line:#2c2c30;--ac:#e9c46a;--acink:#1d1602;--ac2:#2a2412;--ed:#080809;--mut:#a9a9b0;--edi:#f2f2f2}
+html[data-skin=ember]{color-scheme:light;--bg:#fff;--ink:#111;--mut:#5b5552;--ac:#ff4a1c;--acink:#fff;--ac2:#fff1ec;--line:#e6e1de;--card:#faf8f7;--ok:#0b7a43;--okbg:#e7f7ee;--bad:#b3261e;--badbg:#fdeceb;--ed:#16110f;--edi:#f3ece8;--glow:0 1px 3px rgba(0,0,0,.08)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Sora",system-ui,sans-serif;font-weight:800;line-height:1.05;margin:0 0 .4em}
+h1{font-size:clamp(38px,6vw,52px)}h2{font-size:clamp(28px,4vw,38px)}h3{font-size:22px}
+a{color:var(--ac)}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere;font-family:"JetBrains Mono",monospace;font-size:.9em}
+p code,li code{background:var(--ac2);padding:1px 5px;border-radius:4px}
+pre{background:var(--ed);color:var(--edi);padding:12px 14px;border-radius:8px;font:14px/1.5 "JetBrains Mono",monospace}
+button{font:600 15px "Instrument Sans",sans-serif;min-height:44px;padding:0 18px;border-radius:8px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+button.pri{background:var(--ac);border-color:var(--ac);color:var(--acink);box-shadow:0 4px 18px color-mix(in srgb,var(--ac) 35%,transparent)}
+button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+button:disabled{opacity:.5;cursor:wait}
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{max-width:1240px;margin:auto;padding:8px 16px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.logo{font:800 26px "Sora",sans-serif;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:8px}
+.logo i{width:22px;height:22px;background:var(--ac);border-radius:4px;display:inline-block}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{color:var(--ink);text-decoration:none;padding:10px 10px;border-radius:6px;font-weight:600}
+nav a.on{background:var(--ac2);color:var(--ac)}
+.stats{margin-inline-start:auto;display:flex;gap:12px;align-items:center;font-weight:700;font-size:14px}
+.pill{display:flex;align-items:center;gap:5px;padding:6px 10px;border-radius:99px;background:var(--card);border:1px solid var(--line)}
+.lvl{width:130px;height:8px;border-radius:9px;background:var(--line);overflow:hidden}.lvl b{display:block;height:100%;background:linear-gradient(90deg,var(--ac),var(--gold))}
+.me{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink)}.av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font:800 16px "Sora",sans-serif;color:#0b1a1d;flex:none}
+.avs,.skins{display:flex;gap:10px;flex-wrap:wrap}.avs button,.skins button{padding:3px;border-radius:50%;min-height:0;border:3px solid transparent}.avs button.on,.skins button.on{border-color:var(--ink)}
+.skins button{border-radius:12px;padding:10px 14px;min-height:44px;border:2px solid var(--line);font-size:14px}.skins i{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin-inline-end:6px}
+.pin{font:16px "Instrument Sans",sans-serif;padding:10px 12px;border:2px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-height:44px;width:min(320px,100%)}
+.ring{display:grid;place-items:center;width:120px;height:120px;border-radius:50%;font:800 22px "Sora",sans-serif}
+main{max-width:1240px;margin:auto;padding:24px 16px 60px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:stretch}
+.hero p{font-size:18px;color:var(--mut);max-width:34em}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.path{background:var(--ac);color:var(--acink);box-shadow:0 20px 50px color-mix(in srgb,var(--ac) 25%,transparent);border-radius:14px;padding:22px;display:grid;gap:10px}
+.path a{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;color:var(--acink);text-decoration:none;background:rgba(0,0,0,.16);padding:12px;border-radius:10px}
+.path a:hover{background:rgba(0,0,0,.28)}
+.path .n{font:800 30px "Sora",sans-serif;text-align:center}
+.path small{display:block;opacity:.85}
+.path .pc{font-weight:700}
+.meter{height:6px;background:rgba(0,0,0,.18);border-radius:9px;margin-top:6px;overflow:hidden}.meter b{display:block;height:100%;background:var(--acink)}
+.sec{margin-top:44px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:var(--glow);transition:border-color .2s}a.card:hover{border-color:var(--ac)}
+.card h3{margin-bottom:6px}
+.les{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:4px}
+.les a{display:flex;gap:8px;align-items:center;text-decoration:none;color:var(--ink);padding:6px 8px;border-radius:6px}
+.les a:hover{background:var(--ac2)}
+.dot{width:18px;height:18px;border-radius:50%;border:2px solid var(--line);flex:none;display:grid;place-items:center;font-size:11px;color:#fff}
+.dot.y{background:var(--ok);border-color:var(--ok)}
+.tag{font-size:12px;font-weight:700;padding:2px 7px;border-radius:5px;background:var(--ac2);color:var(--ac);margin-inline-start:auto}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.bdg{border:1px solid var(--line);border-radius:12px;padding:14px;text-align:center;opacity:.45}
+.bdg.got{opacity:1;border-color:var(--gold);background:color-mix(in srgb,var(--gold) 12%,var(--card))}
+.bdg svg{width:44px;height:44px}
+.bdg b{display:block;margin-top:6px}.bdg small{color:var(--mut)}
+/* lesson */
+.lesson{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:18px;align-items:start}
+.lpane{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}
+.crumb{font-size:14px;color:var(--mut);margin-bottom:6px}
+.ltop{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.tts{display:flex;gap:6px}.tts button{min-height:36px;padding:0 12px;font-size:14px;border-width:1px;border-color:var(--line);border-radius:999px;display:inline-flex;align-items:center;gap:6px}
+.tts button.on{background:var(--ac);border-color:var(--ac);color:var(--acink)}
+.reading{background:color-mix(in srgb,var(--ac) 16%,transparent);border-radius:6px;box-shadow:0 0 0 6px color-mix(in srgb,var(--ac) 16%,transparent);transition:background .2s}
+.task{border-inline-start:4px solid var(--ac);background:var(--ac2);padding:10px 14px;border-radius:0 8px 8px 0;margin:14px 0}
+.task h3{font-size:18px;margin:0 0 4px}
+.ide{position:sticky;top:76px;display:grid;gap:10px}
+.edwrap{background:var(--ed);border-radius:12px;overflow:hidden}
+.edtop{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;color:#b3a8a2;font:13px "JetBrains Mono",monospace;border-bottom:1px solid #2f2622}
+textarea{width:100%;min-height:300px;resize:vertical;background:var(--ed);color:var(--edi);border:0;padding:14px;font:15px/1.55 "JetBrains Mono",monospace;tab-size:4;white-space:pre}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.out{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-height:90px}
+.out pre{background:transparent;color:var(--ink);padding:0;margin:0;white-space:pre-wrap}
+.out img{max-width:100%;background:#fff;border-radius:6px;margin-top:8px}
+.res{border-radius:10px;padding:12px 14px;font-weight:600;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.res.ok{background:var(--okbg);color:var(--ok)}.res.bad{background:var(--badbg);color:var(--bad)}
+.res button{margin-inline-start:auto}
+.hint{background:color-mix(in srgb,var(--gold) 12%,var(--card));border:1px solid var(--gold);border-radius:10px;padding:10px 14px}
+.navl{display:flex;justify-content:space-between;gap:10px;margin-top:16px;flex-wrap:wrap}
+.status{font-size:14px;color:var(--mut)}
+/* quiz */
+.quiz{max-width:760px;margin:auto}
+.opt{display:block;width:100%;text-align:start;margin:8px 0;border:2px solid var(--line);font-weight:500;padding:10px 14px;height:auto}
+.opt.r{border-color:var(--ok);background:var(--okbg)}.opt.w{border-color:var(--bad);background:var(--badbg)}
+.qbar{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin:12px 0 20px}.qbar b{display:block;height:100%;background:var(--ac);transition:width .3s}
+.big{font:800 64px "Sora",sans-serif;color:var(--ac)}
+/* roadmap */
+.steps{display:grid;gap:14px;counter-reset:s}
+.step{display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;border-bottom:1px solid var(--line);padding-bottom:14px}
+.step .n{font:800 54px/1 "Sora",sans-serif;color:var(--ac)}
+.step ul{margin:6px 0;padding-inline-start:20px}
+.wk{font-size:14px;font-weight:700;color:var(--mut)}
+.res-list{display:grid;gap:10px}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:10px;font-weight:700;z-index:20;display:flex;gap:10px;align-items:center;max-width:92vw}
+.pop{animation:pop .5s}
+@keyframes pop{0%{transform:translateX(-50%) scale(.7);opacity:0}100%{transform:translateX(-50%) scale(1);opacity:1}}
+canvas#cf{position:fixed;inset:0;pointer-events:none;z-index:30}
+footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
+footer div{max-width:1240px;margin:auto;padding:20px 16px}
+@media(max-width:900px){.hero,.lesson{grid-template-columns:minmax(0,1fr)}.ide{position:static}.lvl{width:70px}}
+.tut{position:fixed;right:16px;bottom:16px;z-index:15;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.pipbtn{width:64px;height:64px;border-radius:50%;border:0;padding:0;background:var(--ac);box-shadow:0 6px 20px rgba(0,0,0,.25);animation:bob 3s ease-in-out infinite}
+.pipbtn svg{width:64px;height:64px}
+@keyframes bob{50%{transform:translateY(-5px)}}
+.nudge{background:var(--ink);color:var(--bg);cursor:pointer;padding:8px 12px;border-radius:12px 12px 2px 12px;font-weight:600;font-size:14px;max-width:220px}
+.chat{width:min(380px,calc(100vw - 32px));height:min(540px,calc(100vh - 120px));background:var(--bg);border:2px solid var(--ink);border-radius:16px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.25)}
+.chat[hidden]{display:none}
+.chd{display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--ac);color:var(--acink)}
+.chd svg{width:38px;height:38px}.chd b{font:800 22px "Sora",sans-serif}.chd small{display:block;opacity:.9}
+.chd button{margin-inline-start:auto;border-color:currentColor;color:inherit;min-height:36px;padding:0 10px}
+.msgs{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
+.m{padding:8px 12px;border-radius:12px;max-width:88%;white-space:pre-wrap;font-size:15px}
+.m.u{align-self:flex-end;background:var(--ink);color:var(--bg)}.m.a{background:var(--card);border:1px solid var(--line)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;padding:0 12px 8px}
+.chips button{min-height:34px;font-size:13px;padding:0 10px;border-width:1px}
+.cin{display:flex;gap:6px;padding:10px;border-top:1px solid var(--line)}
+.cin input{flex:1;font:16px "Instrument Sans",sans-serif;padding:0 12px;border:2px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-height:44px}
+.cin button{padding:0 12px}.mic.on{background:var(--ac);border-color:var(--ac);color:#fff}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="bar">
+<a class="logo" href="#home"><i></i>Stepwise</a>
+<nav id="nav"><a href="#home">Learn</a><a href="#roadmap">Roadmap</a><a href="#exam">Final exam</a><a href="#profile">Profile</a><a href="#resources">Free resources</a></nav>
+<div class="stats" id="stats"></div>
+</div></header>
+<main id="app"><h1>Stepwise: Python to AI</h1><p>Loading the course…</p></main>
+<footer><div>Stepwise is a free, independent learning page. Python runs right in your browser with Pyodide. Progress is saved in this browser only. Not affiliated with any other coding school.</div></footer>
+<canvas id="cf"></canvas>
+<div class="tut" id="tut"><div class="chat" id="chat" hidden role="dialog" aria-label="Pip, your AI tutor"><div class="chd"><span id="pipface2"></span><span><b>Pip</b><small>your coding buddy</small></span><button id="pclose" aria-label="Close tutor">✕</button></div><div class="msgs" id="msgs"></div><div class="chips" id="chips"></div><form class="cin" id="cform"><input id="cq" placeholder="Ask Pip anything…" autocomplete="off" aria-label="Message Pip"><button type="button" class="mic" id="mic" hidden aria-label="Talk to Pip">🎤</button><button class="pri" id="csend">Send</button></form></div><div class="nudge" id="nudge" hidden></div><button class="pipbtn" id="pipbtn" aria-label="Open Pip, your AI tutor"></button></div>
+<script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
+<script>
+{
+/* ================= COURSE CONTENT ================= */
+const T=[
+{id:'py',name:'Python basics',sub:'Variables, logic, loops, functions, classes',L:[
+{id:'hello',t:'Hello, world',b:`<p>Every Python journey starts here. <code>print()</code> shows text on the screen. Text in quotes is called a <b>string</b>.</p><pre>print("I am learning Python")</pre><p>Lines that start with <code>#</code> are comments: Python ignores them, they're notes for humans.</p>`,task:'Print exactly <code>Hello, world!</code>',c:`# Write your first line of Python below\n`,x:`assert "Hello, world!" in out, "Your output should contain exactly: Hello, world!"`,h:'Put the text inside quotes, inside print( ).',s:`print("Hello, world!")`},
+{id:'vars',t:'Variables',b:`<p>A <b>variable</b> is a labelled box that stores a value. You create one with <code>=</code>.</p><pre>city = "Kathmandu"   # string (text)
+year = 2026         # int (whole number)
+pi = 3.14           # float (decimal)
+print(city, year)</pre><p>Names use lowercase and underscores: <code>my_score</code>, not <code>My Score</code>.</p>`,task:'Make a variable <code>name</code> holding your name (a string) and <code>age</code> holding a whole number. Print both.',c:`name = \nage = \n`,x:`assert isinstance(name, str) and name.strip(), "name should be a non-empty string in quotes"
+assert isinstance(age, int), "age should be a whole number with no quotes"
+assert str(age) in out, "Don't forget to print them"`,h:'Strings need quotes, numbers don\'t: name = "Sam"',s:`name = "Sam"\nage = 21\nprint(name, age)`},
+{id:'math',t:'Numbers and math',b:`<p>Python is a great calculator.</p><pre>7 + 2    # 9
+7 / 2    # 3.5   normal division
+7 // 2   # 3     floor division (drop the decimal)
+7 % 2    # 1     remainder
+2 ** 3   # 8     power</pre><p><code>//</code> and <code>%</code> show up all the time, like splitting minutes into hours.</p>`,task:'<code>minutes = 1234</code>. Make <code>hours</code> (whole hours) and <code>left</code> (minutes left over). Print them.',c:`minutes = 1234\nhours = \nleft = \nprint(hours, left)\n`,x:`assert hours == 20, "hours should be 20. Try minutes // 60"
+assert left == 34, "left should be 34. Try minutes % 60"`,h:'hours = minutes // 60, left = minutes % 60',s:`minutes = 1234\nhours = minutes // 60\nleft = minutes % 60\nprint(hours, left)`},
+{id:'strings',t:'Working with strings',b:`<p>Strings have built-in tools called <b>methods</b>, and you can slice them.</p><pre>w = "python"
+w.upper()    # "PYTHON"
+len(w)       # 6
+w[0]         # "p"   (counting starts at 0)
+w[:3]        # "pyt" (first 3 characters)
+w[-1]        # "n"   (last character)</pre>`,task:'With <code>word = "machine learning"</code>, make <code>shout</code> (all caps), <code>first</code> (the first 7 characters) and <code>n</code> (its length).',c:`word = "machine learning"\nshout = \nfirst = \nn = \nprint(shout, first, n)\n`,x:`assert shout == "MACHINE LEARNING", "shout should be word.upper()"
+assert first == "machine", "first should be word[:7]"
+assert n == 16, "n should be len(word)"`,h:'word.upper(), word[:7], len(word)',s:`word = "machine learning"\nshout = word.upper()\nfirst = word[:7]\nn = len(word)\nprint(shout, first, n)`},
+{id:'fstrings',t:'f-strings',b:`<p>Put an <code>f</code> before the quotes and drop variables in with curly braces. Add <code>:.2f</code> to round to 2 decimals.</p><pre>name = "Ana"
+score = 91.456
+print(f"{name} scored {score:.2f}")
+# Ana scored 91.46</pre>`,task:'With <code>price = 19.5</code> and <code>qty = 3</code>, print <code>Total: 58.50</code> using an f-string.',c:`price = 19.5\nqty = 3\n`,x:`assert "Total: 58.50" in out, "Print exactly: Total: 58.50 (use {price * qty:.2f})"`,h:'print(f"Total: {price * qty:.2f}")',s:`price = 19.5\nqty = 3\nprint(f"Total: {price * qty:.2f}")`},
+{id:'ifs',t:'Decisions with if',b:`<p>Comparisons give <code>True</code> or <code>False</code>: <code>==</code>, <code>!=</code>, <code>&gt;</code>, <code>&lt;</code>, <code>&gt;=</code>. Use <code>and</code>, <code>or</code>, <code>not</code> to combine them.</p><pre>if score &gt;= 90:
+    grade = "A"
+elif score &gt;= 75:
+    grade = "B"
+else:
+    grade = "C"</pre><p>The indent (4 spaces) is how Python knows what's inside the <code>if</code>.</p>`,task:'Write a function-free check: set <code>label</code> to <code>"hot"</code> if <code>temp</code> is over 30, <code>"warm"</code> if over 15, otherwise <code>"cold"</code>. Try changing temp to test it.',c:`temp = 31\n\n# your if / elif / else here\n\nprint(label)\n`,x:`for t, want in [(31, "hot"), (20, "warm"), (5, "cold")]:
+    g2 = {"temp": t}
+    src = __code.replace("temp = 31", "temp = " + str(t), 1)
+    exec(src, g2)
+    assert g2.get("label") == want, f"When temp is {t}, label should be '{want}'"`,h:'if temp > 30: label = "hot" … elif temp > 15: … else: …',s:`temp = 31\n\nif temp > 30:\n    label = "hot"\nelif temp > 15:\n    label = "warm"\nelse:\n    label = "cold"\n\nprint(label)`},
+{id:'lists',t:'Lists',b:`<p>A list holds many values in order.</p><pre>nums = [4, 8, 15]
+nums.append(16)     # add to the end
+nums[0]             # 4
+len(nums)           # 4
+max(nums), sum(nums)</pre>`,task:'Add <code>95</code> to <code>scores</code>. Then set <code>top</code> to the highest score and <code>avg</code> to the average.',c:`scores = [88, 92, 79]\n\ntop = \navg = \nprint(scores, top, avg)\n`,x:`assert scores == [88, 92, 79, 95], "scores should end with 95. Use scores.append(95)"
+assert top == 95, "top should be max(scores)"
+assert abs(avg - 88.5) < 1e-9, "avg should be sum(scores) / len(scores)"`,h:'scores.append(95); avg = sum(scores) / len(scores)',s:`scores = [88, 92, 79]\nscores.append(95)\ntop = max(scores)\navg = sum(scores) / len(scores)\nprint(scores, top, avg)`},
+{id:'for',t:'For loops',b:`<p>A <code>for</code> loop repeats code for each item.</p><pre>for fruit in ["apple", "kiwi"]:
+    print(fruit)
+
+for i in range(1, 4):   # 1, 2, 3  (stops before 4)
+    print(i)</pre>`,task:'Use a loop to add up the squares of 1 to 10 (1 + 4 + 9 + … + 100) into <code>total</code>.',c:`total = 0\n\n# loop here\n\nprint(total)\n`,x:`assert total == 385, f"total should be 385, you got {total}. Loop over range(1, 11)"`,h:'for i in range(1, 11): total += i ** 2',s:`total = 0\nfor i in range(1, 11):\n    total += i ** 2\nprint(total)`},
+{id:'while',t:'While loops',b:`<p>A <code>while</code> loop keeps going as long as its condition is True. Make sure something changes each time, or it never stops!</p><pre>n = 3
+while n &gt; 0:
+    print(n)
+    n -= 1   # same as n = n - 1</pre>`,task:'Start with <code>n = 100</code>. Keep doing <code>n //= 2</code> until <code>n</code> is 0, counting the steps in <code>steps</code>.',c:`n = 100\nsteps = 0\n\n# while loop here\n\nprint(steps)\n`,x:`assert steps == 7, f"steps should be 7, you got {steps}"`,h:'while n > 0: n //= 2; steps += 1',s:`n = 100\nsteps = 0\nwhile n > 0:\n    n //= 2\n    steps += 1\nprint(steps)`},
+{id:'functions',t:'Functions',b:`<p>A function is reusable code with a name. It takes inputs (parameters) and <code>return</code>s an answer. Parameters can have defaults.</p><pre>def greet(name, punct="!"):
+    return "Hi " + name + punct
+
+greet("Jo")        # "Hi Jo!"
+greet("Jo", "?")   # "Hi Jo?"</pre>`,task:'Write <code>area(w, h=1)</code> that returns width times height.',c:`def area(w, h=1):\n    pass  # replace this\n\nprint(area(3, 4))\n`,x:`assert area(3, 4) == 12, "area(3, 4) should be 12"
+assert area(5) == 5, "area(5) should use the default h=1 and give 5"`,h:'return w * h',s:`def area(w, h=1):\n    return w * h\n\nprint(area(3, 4))`},
+{id:'dicts',t:'Dictionaries',b:`<p>A dictionary maps <b>keys</b> to <b>values</b>, like a real dictionary maps words to meanings.</p><pre>ages = {"ana": 20, "bo": 31}
+ages["cy"] = 25          # add
+ages["ana"]              # 20
+for k, v in ages.items():
+    print(k, v)</pre>`,task:'Add <code>"kiwi": 5</code> to <code>stock</code>. Then build a list <code>in_stock</code> of fruit names whose count is above 0.',c:`stock = {"apple": 3, "pear": 0}\n\nin_stock = []\n\nprint(in_stock)\n`,x:`assert stock.get("kiwi") == 5, "Add kiwi with 5: stock['kiwi'] = 5"
+assert sorted(in_stock) == ["apple", "kiwi"], "in_stock should be ['apple', 'kiwi']"`,h:'for k, v in stock.items(): if v > 0: in_stock.append(k)',s:`stock = {"apple": 3, "pear": 0}\nstock["kiwi"] = 5\nin_stock = []\nfor k, v in stock.items():\n    if v > 0:\n        in_stock.append(k)\nprint(in_stock)`},
+{id:'comps',t:'List comprehensions',b:`<p>A one-line way to build a list. You'll see these everywhere in data science.</p><pre>squares = [x ** 2 for x in range(5)]       # [0, 1, 4, 9, 16]
+big = [x for x in squares if x &gt; 3]       # [4, 9, 16]
+lengths = {w: len(w) for w in ["hi", "yes"]}  # dict version</pre>`,task:'Make <code>evens</code>: every even number from 0 to 19, using a comprehension.',c:`evens = \nprint(evens)\n`,x:`assert evens == list(range(0, 20, 2)), "evens should be [0, 2, 4, ..., 18]"`,h:'[x for x in range(20) if x % 2 == 0]',s:`evens = [x for x in range(20) if x % 2 == 0]\nprint(evens)`},
+{id:'errors',t:'Handling errors',b:`<p>When something goes wrong Python raises an <b>exception</b>. Catch it with <code>try</code> / <code>except</code> so your program doesn't crash.</p><pre>try:
+    n = int("abc")
+except ValueError:
+    n = 0</pre>`,task:'Write <code>safe_div(a, b)</code> that returns <code>a / b</code>, or <code>None</code> if b is zero (catch <code>ZeroDivisionError</code>).',c:`def safe_div(a, b):\n    pass\n\nprint(safe_div(10, 2), safe_div(1, 0))\n`,x:`assert safe_div(10, 2) == 5, "safe_div(10, 2) should be 5"
+assert safe_div(1, 0) is None, "safe_div(1, 0) should return None"`,h:'try: return a / b  except ZeroDivisionError: return None',s:`def safe_div(a, b):\n    try:\n        return a / b\n    except ZeroDivisionError:\n        return None\n\nprint(safe_div(10, 2), safe_div(1, 0))`},
+{id:'classes',t:'Classes and objects',b:`<p>A <b>class</b> is a blueprint for objects that bundle data and behaviour. ML libraries are built from classes: <code>model.fit()</code> is a method on an object.</p><pre>class Counter:
+    def __init__(self, start=0):
+        self.value = start
+    def tick(self):
+        self.value += 1
+        return self.value
+
+c = Counter()
+c.tick()   # 1</pre>`,task:'Make a class <code>Dog</code> that stores a <code>name</code>, with a method <code>speak()</code> that returns <code>"Rex says woof"</code> for a dog named Rex.',c:`class Dog:\n    pass\n\nprint(Dog("Rex").speak())\n`,x:`d = Dog("Rex")
+assert d.name == "Rex", "Store the name with self.name = name"
+assert d.speak() == "Rex says woof", "speak() should return 'Rex says woof'"
+assert Dog("Bo").speak() == "Bo says woof", "Use the dog's own name"`,h:'def __init__(self, name): self.name = name … return f"{self.name} says woof"',s:`class Dog:\n    def __init__(self, name):\n        self.name = name\n    def speak(self):\n        return f"{self.name} says woof"\n\nprint(Dog("Rex").speak())`},
+{id:'wordcount',t:'Project: word counter',proj:1,b:`<p>Time to combine everything: strings, loops and dictionaries. Counting words is the very first step of how language AI reads text.</p><p>Useful: <code>text.lower()</code>, <code>text.split()</code> (splits on spaces), and <code>d.get(key, 0)</code> (value or 0 if missing).</p>`,task:'Write <code>word_counts(text)</code> that returns a dict of lowercase words and how many times each appears.',c:`def word_counts(text):\n    counts = {}\n    # your code\n    return counts\n\nprint(word_counts("The cat and the hat"))\n`,x:`assert word_counts("the cat the hat") == {"the": 2, "cat": 1, "hat": 1}, "Count each word"
+assert word_counts("A a A") == {"a": 3}, "Make words lowercase first"`,h:'for w in text.lower().split(): counts[w] = counts.get(w, 0) + 1',s:`def word_counts(text):\n    counts = {}\n    for w in text.lower().split():\n        counts[w] = counts.get(w, 0) + 1\n    return counts\n\nprint(word_counts("The cat and the hat"))`}
+],Q:[
+{q:'What does <code>7 // 2</code> give?',o:['3.5','3','1','4'],a:1,e:'// is floor division: it drops the decimal.'},
+{q:'What is <code>"python"[0]</code>?',o:['"p"','"y"','"n"','an error'],a:0,e:'Indexes start at 0.'},
+{q:'Which creates a list?',o:['{1, 2}','(1, 2)','[1, 2]','<1, 2>'],a:2,e:'Square brackets make a list.'},
+{q:'What does <code>range(1, 4)</code> produce?',o:['1, 2, 3, 4','0, 1, 2, 3','1, 2, 3','4'],a:2,e:'range stops before the end number.'},
+{q:'What keyword sends a value back from a function?',o:['print','return','yield only','send'],a:1,e:'return hands the value back to whoever called the function.'},
+{q:'How do you read the value for key "a" in dict d?',o:['d.a','d("a")','d["a"]','d[0]'],a:2,e:'Square brackets with the key.'},
+{q:'What does <code>len([3, 1, 4])</code> return?',o:['3','8','4','[3]'],a:0,e:'It has 3 items.'}
+]},
+{id:'data',name:'Python for data',sub:'NumPy, pandas and charts',L:[
+{id:'modules',t:'Modules and imports',b:`<p>Python comes with modules full of ready-made tools. You bring them in with <code>import</code>. The AI world runs on modules like <code>numpy</code>, <code>pandas</code> and <code>sklearn</code>.</p><pre>import math
+import random as rd     # nickname
+math.sqrt(16)   # 4.0
+rd.randint(1, 6)</pre>`,task:'Using <code>math.sqrt</code>, set <code>hyp</code> to the long side of a right triangle with sides 3 and 4.',c:`import math\n\nhyp = \nprint(hyp)\n`,x:`assert abs(hyp - 5) < 1e-9, "hyp should be 5.0: math.sqrt(3**2 + 4**2)"`,h:'math.sqrt(3 ** 2 + 4 ** 2)',s:`import math\nhyp = math.sqrt(3 ** 2 + 4 ** 2)\nprint(hyp)`},
+{id:'numpy1',t:'NumPy arrays',b:`<p><b>NumPy</b> arrays are lists built for math. Operations apply to every item at once, and it's very fast. Every ML library uses it.</p><pre>import numpy as np
+a = np.array([1, 2, 3])
+a * 10        # array([10, 20, 30])
+a + a         # array([2, 4, 6])
+a.mean()      # 2.0</pre><p>The first run loads NumPy, which takes a few seconds.</p>`,task:'From <code>a</code>, make <code>doubled</code> (every value times 2) and <code>total</code> (sum of a).',c:`import numpy as np\na = np.array([1, 2, 3, 4])\n\ndoubled = \ntotal = \nprint(doubled, total)\n`,x:`import numpy as np
+assert np.array_equal(doubled, [2, 4, 6, 8]), "doubled should be a * 2"
+assert total == 10, "total should be a.sum()"`,h:'doubled = a * 2; total = a.sum()',s:`import numpy as np\na = np.array([1, 2, 3, 4])\ndoubled = a * 2\ntotal = a.sum()\nprint(doubled, total)`},
+{id:'numpy2',t:'2D arrays and axes',b:`<p>Data for ML is usually a 2D table: rows are examples, columns are features. <code>.shape</code> tells you (rows, columns).</p><pre>m = np.arange(6).reshape(2, 3)
+# [[0 1 2]
+#  [3 4 5]]
+m.shape          # (2, 3)
+m.mean(axis=0)   # down each column: [1.5 2.5 3.5]
+m.mean(axis=1)   # across each row:  [1. 4.]
+m[:, 0]          # first column</pre>`,task:'<code>m</code> has 3 rows and 4 columns. Set <code>col_means</code> to the mean of each column and <code>last_col</code> to the last column.',c:`import numpy as np\nm = np.arange(12).reshape(3, 4)\nprint(m)\n\ncol_means = \nlast_col = \n`,x:`import numpy as np
+assert np.allclose(col_means, [4, 5, 6, 7]), "col_means should be m.mean(axis=0)"
+assert np.array_equal(last_col, [3, 7, 11]), "last_col should be m[:, -1]"`,h:'m.mean(axis=0) and m[:, -1]',s:`import numpy as np\nm = np.arange(12).reshape(3, 4)\ncol_means = m.mean(axis=0)\nlast_col = m[:, -1]\nprint(col_means, last_col)`},
+{id:'pandas1',t:'pandas DataFrames',b:`<p><b>pandas</b> gives you spreadsheets in code. A <code>DataFrame</code> is a table with named columns.</p><pre>import pandas as pd
+df = pd.DataFrame({"name": ["Ana", "Bo"], "age": [17, 30]})
+df.head()            # first rows
+df["age"].mean()     # column stats
+df[df["age"] &gt;= 18]  # filter rows</pre>`,task:'Make <code>adults</code>: only the rows where age is 18 or more. Then set <code>avg_age</code> to the mean age of the adults.',c:`import pandas as pd\ndf = pd.DataFrame({\n    "name": ["Ana", "Bo", "Cy", "Di"],\n    "age": [17, 30, 45, 12],\n})\n\nadults = \navg_age = \nprint(adults)\n`,x:`assert list(adults["name"]) == ["Bo", "Cy"], "adults should be df[df['age'] >= 18]"
+assert avg_age == 37.5, "avg_age should be adults['age'].mean()"`,h:'adults = df[df["age"] >= 18]',s:`import pandas as pd\ndf = pd.DataFrame({\n    "name": ["Ana", "Bo", "Cy", "Di"],\n    "age": [17, 30, 45, 12],\n})\nadults = df[df["age"] >= 18]\navg_age = adults["age"].mean()\nprint(adults)`},
+{id:'pandas2',t:'Grouping data',b:`<p><code>groupby</code> splits a table into groups and summarises each. It's how you answer "total sales per region".</p><pre>df.groupby("team")["points"].sum()
+df.groupby("team")["points"].mean()
+df["points"].describe()   # quick stats</pre>`,task:'Set <code>by_region</code> to the total sales per region. Then <code>best</code> to the name of the region with the most sales (hint: <code>.idxmax()</code>).',c:`import pandas as pd\ndf = pd.DataFrame({\n    "region": ["East", "West", "East", "North", "West"],\n    "sales": [100, 250, 300, 80, 120],\n})\n\nby_region = \nbest = \nprint(by_region, best)\n`,x:`assert by_region["East"] == 400 and by_region["West"] == 370, "by_region should be df.groupby('region')['sales'].sum()"
+assert best == "East", "best should be by_region.idxmax()"`,h:'df.groupby("region")["sales"].sum(), then .idxmax()',s:`import pandas as pd\ndf = pd.DataFrame({\n    "region": ["East", "West", "East", "North", "West"],\n    "sales": [100, 250, 300, 80, 120],\n})\nby_region = df.groupby("region")["sales"].sum()\nbest = by_region.idxmax()\nprint(by_region, best)`},
+{id:'plots',t:'Charts with matplotlib',b:`<p>Seeing data is half of ML. <code>matplotlib</code> draws charts; your chart shows up below the editor.</p><pre>import matplotlib.pyplot as plt
+plt.plot([1, 2, 3], [2, 4, 1])
+plt.title("My chart")</pre><p>First load takes a few seconds.</p>`,task:'Plot <code>y = x²</code> for x from -5 to 5 using NumPy, and give it a title.',c:`import numpy as np\nimport matplotlib.pyplot as plt\n\nx = np.linspace(-5, 5, 50)\n# make y and plot it\n`,x:`import matplotlib.pyplot as plt
+assert plt.get_fignums(), "Call plt.plot(x, y) to draw a chart"
+ax = plt.gcf().axes[0]
+assert ax.lines, "Use plt.plot to draw a line"
+assert ax.get_title(), "Add a title with plt.title('...')"`,h:'y = x ** 2; plt.plot(x, y); plt.title("y = x squared")',s:`import numpy as np\nimport matplotlib.pyplot as plt\n\nx = np.linspace(-5, 5, 50)\ny = x ** 2\nplt.plot(x, y)\nplt.title("y = x squared")`}
+],Q:[
+{q:'Why use NumPy arrays instead of lists for math?',o:['They look nicer','Math applies to every item at once and runs much faster','Lists can\'t hold numbers','NumPy is required to print'],a:1,e:'Vectorised math is the core reason.'},
+{q:'For an array with shape (100, 3), what is 3?',o:['Rows (examples)','Columns (features)','Dimensions','The data type'],a:1,e:'Shape is (rows, columns).'},
+{q:'<code>m.mean(axis=0)</code> averages…',o:['each row','each column','the whole array','nothing'],a:1,e:'axis=0 goes down the rows, giving one value per column.'},
+{q:'How do you keep only rows where price > 10?',o:['df.price > 10','df[df["price"] > 10]','df.filter(10)','df.where(price)'],a:1,e:'A boolean mask inside square brackets.'},
+{q:'Which gives total sales per region?',o:['df.sum("region")','df.groupby("region")["sales"].sum()','df["region"].sales()','df.count()'],a:1,e:'Group, pick column, aggregate.'}
+]},
+{id:'math',name:'Math for ML',sub:'Vectors, stats, slopes, gradient descent',L:[
+{id:'dot',t:'Vectors and the dot product',b:`<p>A <b>vector</b> is just a list of numbers, like a row of features. The <b>dot product</b> multiplies matching items and adds them up. Every neural network does billions of these.</p><pre>[1, 2, 3] · [4, 5, 6] = 1*4 + 2*5 + 3*6 = 32</pre><p><code>zip(a, b)</code> pairs items up.</p>`,task:'Write <code>dot(a, b)</code> without NumPy.',c:`def dot(a, b):\n    pass\n\nprint(dot([1, 2, 3], [4, 5, 6]))\n`,x:`assert dot([1, 2, 3], [4, 5, 6]) == 32, "dot([1,2,3],[4,5,6]) should be 32"
+assert dot([2], [5]) == 10, "Check single items too"`,h:'return sum(x * y for x, y in zip(a, b))',s:`def dot(a, b):\n    return sum(x * y for x, y in zip(a, b))\n\nprint(dot([1, 2, 3], [4, 5, 6]))`},
+{id:'stats',t:'Mean, variance, standard deviation',b:`<p><b>Mean</b> is the average. <b>Variance</b> is the average squared distance from the mean: how spread out the data is. <b>Standard deviation</b> is its square root, back in the original units.</p><pre>data = [2, 4, 4, 4, 5, 5, 7, 9]
+mean = 5
+variance = average of (x - 5)² = 4
+std = 2</pre>`,task:'Write <code>mean(xs)</code> and <code>variance(xs)</code> (the population version: divide by n).',c:`def mean(xs):\n    pass\n\ndef variance(xs):\n    pass\n\ndata = [2, 4, 4, 4, 5, 5, 7, 9]\nprint(mean(data), variance(data))\n`,x:`d = [2, 4, 4, 4, 5, 5, 7, 9]
+assert mean(d) == 5, "mean should be sum / len"
+assert abs(variance(d) - 4) < 1e-9, "variance should be the mean of (x - mean)**2"`,h:'m = mean(xs); return sum((x - m) ** 2 for x in xs) / len(xs)',s:`def mean(xs):\n    return sum(xs) / len(xs)\n\ndef variance(xs):\n    m = mean(xs)\n    return sum((x - m) ** 2 for x in xs) / len(xs)\n\ndata = [2, 4, 4, 4, 5, 5, 7, 9]\nprint(mean(data), variance(data))`},
+{id:'slope',t:'Slopes (derivatives)',b:`<p>A <b>derivative</b> tells you how fast a function changes at a point: the slope. You can estimate it by nudging x a tiny bit:</p><pre>slope ≈ (f(x + h) - f(x)) / h     with h tiny, like 0.00001</pre><p>For <code>f(x) = x²</code> the true slope at x is <code>2x</code>, so at 3 it's 6. ML uses slopes to know which way to adjust a model.</p>`,task:'Write <code>slope(f, x, h=1e-5)</code> that estimates the derivative.',c:`def slope(f, x, h=1e-5):\n    pass\n\nprint(slope(lambda x: x ** 2, 3))\n`,x:`assert abs(slope(lambda x: x ** 2, 3) - 6) < 1e-3, "slope of x**2 at 3 should be about 6"
+assert abs(slope(lambda x: 5 * x, 10) - 5) < 1e-3, "slope of 5x should be 5"`,h:'return (f(x + h) - f(x)) / h',s:`def slope(f, x, h=1e-5):\n    return (f(x + h) - f(x)) / h\n\nprint(slope(lambda x: x ** 2, 3))`},
+{id:'gd',t:'Gradient descent',b:`<p>This is <b>the</b> core idea of machine learning. To find the x that makes a function as small as possible: look at the slope, take a small step downhill, repeat.</p><pre>x = x - learning_rate * slope</pre><p>For <code>f(x) = (x - 4)²</code>, the slope is <code>2 * (x - 4)</code> and the lowest point is at x = 4. Training a neural net is this, with millions of x's.</p>`,task:'Start at <code>x = 0</code> with <code>lr = 0.1</code>. Do 100 steps of gradient descent so x ends near 4.',c:`x = 0.0\nlr = 0.1\n\nfor step in range(100):\n    grad =   # slope of (x - 4)**2\n    x =      # step downhill\n\nprint(x)\n`,x:`assert abs(x - 4) < 0.01, f"x should end near 4, got {x}"`,h:'grad = 2 * (x - 4); x = x - lr * grad',s:`x = 0.0\nlr = 0.1\nfor step in range(100):\n    grad = 2 * (x - 4)\n    x = x - lr * grad\nprint(x)`},
+{id:'matmul',t:'Matrices: predictions for many rows',b:`<p>A matrix times a vector does a dot product for every row at once. If <code>X</code> holds houses (rows) and features (columns), and <code>w</code> holds a weight per feature, then <code>X @ w</code> predicts every house at once.</p><pre>X = np.array([[1, 2],
+              [3, 4]])
+w = np.array([10, 1])
+X @ w   # [12, 34]</pre>`,task:'Each row of <code>X</code> is [bedrooms, size in 100s of sq ft]. With weights <code>w</code> and bias <code>b</code>, set <code>preds = X @ w + b</code>.',c:`import numpy as np\nX = np.array([[2, 8], [3, 12], [4, 20]])\nw = np.array([10.0, 5.0])\nb = 50.0\n\npreds = \nprint(preds)\n`,x:`import numpy as np
+assert np.allclose(preds, [110, 140, 190]), "preds should be X @ w + b"`,h:'preds = X @ w + b',s:`import numpy as np\nX = np.array([[2, 8], [3, 12], [4, 20]])\nw = np.array([10.0, 5.0])\nb = 50.0\npreds = X @ w + b\nprint(preds)`}
+],Q:[
+{q:'What is [1, 2] · [3, 4]?',o:['10','11','[3, 8]','7'],a:1,e:'1×3 + 2×4 = 11.'},
+{q:'Variance measures…',o:['the middle value','how spread out data is','the biggest value','the count'],a:1,e:'Average squared distance from the mean.'},
+{q:'In gradient descent you move…',o:['in the direction of the slope','against the slope (downhill)','randomly','to zero'],a:1,e:'x = x − lr × slope goes downhill.'},
+{q:'A learning rate that is far too big will…',o:['train faster every time','overshoot and may never settle','do nothing','use less memory'],a:1,e:'Big steps jump past the minimum.'},
+{q:'X has shape (50, 3) and w has 3 numbers. X @ w gives…',o:['3 numbers','50 numbers','150 numbers','one number'],a:1,e:'One prediction per row.'}
+]},
+{id:'ml',name:'Machine learning',sub:'Regression, classification, clustering with scikit-learn',L:[
+{id:'linfit',t:'Your first model, from scratch',b:`<p>A <b>model</b> is a function with adjustable numbers (parameters). <b>Training</b> means picking the numbers that make its mistakes smallest. Here: fit a line <code>y = w*x + b</code> by gradient descent on the mean squared error.</p><pre>error = pred - y
+dw = 2 * mean(error * x)
+db = 2 * mean(error)</pre><p>The data was made with w = 2 and b = 1, so your model should find those.</p>`,task:'Fill in the two update lines so <code>w</code> ends near 2 and <code>b</code> near 1.',c:`import numpy as np\nx = np.array([0, 1, 2, 3, 4, 5], dtype=float)\ny = 2 * x + 1\n\nw, b, lr = 0.0, 0.0, 0.05\nfor step in range(2000):\n    pred = w * x + b\n    error = pred - y\n    dw = 2 * np.mean(error * x)\n    db = 2 * np.mean(error)\n    w =   # update w\n    b =   # update b\n\nprint(round(w, 3), round(b, 3))\n`,x:`assert abs(w - 2) < 0.01 and abs(b - 1) < 0.01, f"Expected w=2, b=1, got w={w:.3f}, b={b:.3f}"`,h:'w = w - lr * dw; b = b - lr * db',s:`import numpy as np\nx = np.array([0, 1, 2, 3, 4, 5], dtype=float)\ny = 2 * x + 1\nw, b, lr = 0.0, 0.0, 0.05\nfor step in range(2000):\n    pred = w * x + b\n    error = pred - y\n    dw = 2 * np.mean(error * x)\n    db = 2 * np.mean(error)\n    w = w - lr * dw\n    b = b - lr * db\nprint(round(w, 3), round(b, 3))`},
+{id:'sklearn1',t:'scikit-learn: fit and predict',b:`<p>scikit-learn does the training math for you. Every model works the same way:</p><pre>from sklearn.linear_model import LinearRegression
+model = LinearRegression()
+model.fit(X, y)          # learn
+model.predict(X_new)     # use</pre><p><code>X</code> must be 2D (rows × features), <code>y</code> is 1D. First run downloads scikit-learn, give it ~10 seconds.</p>`,task:'Fit a <code>LinearRegression</code> on house size → price, then set <code>guess</code> to the predicted price for a 2,000 sq ft house.',c:`import numpy as np\nfrom sklearn.linear_model import LinearRegression\n\nX = np.array([[800], [1200], [1500], [1800], [2400]])   # size\ny = np.array([160, 230, 290, 350, 470])                  # price in $1000s\n\nmodel = LinearRegression()\n# fit here\n\nguess = \nprint(guess)\n`,x:`import numpy as np
+g = float(np.ravel(guess)[0])
+assert 380 < g < 400, f"guess should be about 390, got {g:.1f}. Use model.predict([[2000]])"`,h:'model.fit(X, y); guess = model.predict([[2000]])[0]',s:`import numpy as np\nfrom sklearn.linear_model import LinearRegression\nX = np.array([[800], [1200], [1500], [1800], [2400]])\ny = np.array([160, 230, 290, 350, 470])\nmodel = LinearRegression()\nmodel.fit(X, y)\nguess = model.predict([[2000]])[0]\nprint(guess)`},
+{id:'split',t:'Train/test split',b:`<p>A model can just memorise. To know if it really learned, hide some data during training and test on it later. That hidden part is the <b>test set</b>.</p><pre>from sklearn.model_selection import train_test_split
+X_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.2, random_state=0)</pre><p><code>random_state</code> makes the split the same each run.</p>`,task:'Split the diabetes data 80/20, fit on train, and set <code>mae</code> to the mean absolute error on the <b>test</b> set.',c:`from sklearn.datasets import load_diabetes\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.linear_model import LinearRegression\nfrom sklearn.metrics import mean_absolute_error\n\nX, y = load_diabetes(return_X_y=True)\n\n# split, fit, predict on the test set\n\nmae = \nprint("Test MAE:", mae)\n`,x:`assert 35 < mae < 55, f"mae should be around 42-46 on the test set, got {mae}"
+assert "train_test_split" in __code, "Use train_test_split"`,h:'X_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.2, random_state=0); model.fit(X_tr, y_tr); mae = mean_absolute_error(y_te, model.predict(X_te))',s:`from sklearn.datasets import load_diabetes\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.linear_model import LinearRegression\nfrom sklearn.metrics import mean_absolute_error\n\nX, y = load_diabetes(return_X_y=True)\nX_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.2, random_state=0)\nmodel = LinearRegression().fit(X_tr, y_tr)\nmae = mean_absolute_error(y_te, model.predict(X_te))\nprint("Test MAE:", mae)`},
+{id:'classify',t:'Classification',b:`<p>Regression predicts a number. <b>Classification</b> predicts a category: spam or not, which flower, which digit. The Iris dataset has 150 flowers in 3 species, with 4 measurements each.</p><pre>from sklearn.neighbors import KNeighborsClassifier
+clf = KNeighborsClassifier(n_neighbors=5)
+clf.fit(X_tr, y_tr)
+clf.score(X_te, y_te)   # accuracy, 0 to 1</pre><p>KNN classifies a flower by looking at its 5 closest neighbours.</p>`,task:'Train a classifier on Iris and set <code>acc</code> to its test accuracy. Aim for 0.9 or more.',c:`from sklearn.datasets import load_iris\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.neighbors import KNeighborsClassifier\n\nX, y = load_iris(return_X_y=True)\nX_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.3, random_state=1)\n\nacc = \nprint("Accuracy:", acc)\n`,x:`assert acc >= 0.9, f"acc should be at least 0.9, got {acc}"`,h:'clf = KNeighborsClassifier(n_neighbors=5).fit(X_tr, y_tr); acc = clf.score(X_te, y_te)',s:`from sklearn.datasets import load_iris\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.neighbors import KNeighborsClassifier\n\nX, y = load_iris(return_X_y=True)\nX_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.3, random_state=1)\nclf = KNeighborsClassifier(n_neighbors=5).fit(X_tr, y_tr)\nacc = clf.score(X_te, y_te)\nprint("Accuracy:", acc)`},
+{id:'overfit',t:'Decision trees and overfitting',b:`<p>A deep decision tree can memorise the training data perfectly and still do worse on new data. That's <b>overfitting</b>. Limiting <code>max_depth</code> keeps it simpler.</p><p>Watch the gap: train accuracy much higher than test accuracy = overfitting.</p>`,task:'Run it and compare. Then set <code>best_depth</code> to the depth (from the list) with the highest <b>test</b> accuracy.',c:`from sklearn.datasets import load_breast_cancer\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.tree import DecisionTreeClassifier\n\nX, y = load_breast_cancer(return_X_y=True)\nX_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.3, random_state=0)\n\nresults = {}\nfor d in [1, 2, 3, 5, 10, None]:\n    t = DecisionTreeClassifier(max_depth=d, random_state=0).fit(X_tr, y_tr)\n    results[d] = t.score(X_te, y_te)\n    print(d, "train", round(t.score(X_tr, y_tr), 3), "test", round(results[d], 3))\n\nbest_depth = \n`,x:`assert results[best_depth] == max(results.values()), "Pick the depth with the highest test score (max(results, key=results.get))"`,h:'best_depth = max(results, key=results.get)',s:`from sklearn.datasets import load_breast_cancer\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.tree import DecisionTreeClassifier\n\nX, y = load_breast_cancer(return_X_y=True)\nX_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.3, random_state=0)\nresults = {}\nfor d in [1, 2, 3, 5, 10, None]:\n    t = DecisionTreeClassifier(max_depth=d, random_state=0).fit(X_tr, y_tr)\n    results[d] = t.score(X_te, y_te)\nbest_depth = max(results, key=results.get)\nprint(best_depth)`},
+{id:'scaling',t:'Scaling and pipelines',b:`<p>Many models care about the size of numbers: a feature in the thousands drowns one between 0 and 1. <code>StandardScaler</code> rescales every feature to mean 0, std 1. A <code>Pipeline</code> chains steps so scaling is learned from training data only.</p><pre>from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+from sklearn.linear_model import LogisticRegression
+pipe = make_pipeline(StandardScaler(), LogisticRegression())</pre>`,task:'Build that pipeline, fit it on the wine training data, and set <code>acc</code> to the test accuracy (aim for 0.95+).',c:`from sklearn.datasets import load_wine\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.linear_model import LogisticRegression\n\nX, y = load_wine(return_X_y=True)\nX_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.3, random_state=0)\n\npipe = \nacc = \nprint(acc)\n`,x:`assert acc >= 0.95, f"acc should be 0.95 or more, got {acc}"
+assert "StandardScaler" in __code, "Include StandardScaler in the pipeline"`,h:'pipe = make_pipeline(StandardScaler(), LogisticRegression()).fit(X_tr, y_tr); acc = pipe.score(X_te, y_te)',s:`from sklearn.datasets import load_wine\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.linear_model import LogisticRegression\n\nX, y = load_wine(return_X_y=True)\nX_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.3, random_state=0)\npipe = make_pipeline(StandardScaler(), LogisticRegression()).fit(X_tr, y_tr)\nacc = pipe.score(X_te, y_te)\nprint(acc)`},
+{id:'kmeans',t:'Clustering (no labels)',b:`<p>So far every example had an answer (a label). That's <b>supervised</b> learning. <b>Unsupervised</b> learning finds structure with no answers given. K-means groups points into k clusters.</p><pre>from sklearn.cluster import KMeans
+km = KMeans(n_clusters=3, n_init=10, random_state=0)
+labels = km.fit_predict(X)</pre>`,task:'Cluster the blobs into 3 groups and set <code>labels</code>. The chart will colour each group.',c:`import matplotlib.pyplot as plt\nfrom sklearn.datasets import make_blobs\nfrom sklearn.cluster import KMeans\n\nX, _ = make_blobs(n_samples=300, centers=3, random_state=42)\n\nlabels = \n\nplt.scatter(X[:, 0], X[:, 1], c=labels)\nplt.title("K-means clusters")\n`,x:`assert len(set(list(labels))) == 3, "You should get 3 different cluster labels"`,h:'labels = KMeans(n_clusters=3, n_init=10, random_state=0).fit_predict(X)',s:`import matplotlib.pyplot as plt\nfrom sklearn.datasets import make_blobs\nfrom sklearn.cluster import KMeans\n\nX, _ = make_blobs(n_samples=300, centers=3, random_state=42)\nlabels = KMeans(n_clusters=3, n_init=10, random_state=0).fit_predict(X)\nplt.scatter(X[:, 0], X[:, 1], c=labels)\nplt.title("K-means clusters")`},
+{id:'digits',t:'Project: read handwritten digits',proj:1,b:`<p>Real computer vision! The digits dataset has 1,797 tiny 8×8 images of handwritten numbers. Each image is flattened into 64 pixel values. Pick any model you've learned and beat 95% accuracy.</p><p>Ideas: <code>KNeighborsClassifier</code>, <code>LogisticRegression(max_iter=2000)</code> with scaling, or <code>from sklearn.svm import SVC</code>.</p>`,task:'Train a model and set <code>acc</code> to its test accuracy, 0.95 or higher.',c:`from sklearn.datasets import load_digits\nfrom sklearn.model_selection import train_test_split\n\nX, y = load_digits(return_X_y=True)\nprint(X.shape)  # 1797 images, 64 pixels each\nX_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.25, random_state=0)\n\n# your model here\n\nacc = \nprint("Accuracy:", acc)\n`,x:`assert acc >= 0.95, f"acc should be at least 0.95, got {acc}"`,h:'from sklearn.svm import SVC; acc = SVC().fit(X_tr, y_tr).score(X_te, y_te)',s:`from sklearn.datasets import load_digits\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.svm import SVC\n\nX, y = load_digits(return_X_y=True)\nX_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.25, random_state=0)\nacc = SVC().fit(X_tr, y_tr).score(X_te, y_te)\nprint("Accuracy:", acc)`}
+],Q:[
+{q:'Predicting a house price is…',o:['classification','regression','clustering','reinforcement learning'],a:1,e:'A number output means regression.'},
+{q:'Why keep a test set?',o:['To train faster','To check the model on data it never saw','To make the model bigger','It\'s required by Python'],a:1,e:'It tells you if the model generalises.'},
+{q:'Train accuracy 100%, test accuracy 70% means…',o:['underfitting','overfitting','perfect model','a bug in Python'],a:1,e:'It memorised the training data.'},
+{q:'K-means is…',o:['supervised','unsupervised','a neural network','a metric'],a:1,e:'It needs no labels.'},
+{q:'What does every scikit-learn model have?',o:['.train() and .guess()','.fit() and .predict()','.learn() and .run()','.go()'],a:1,e:'Same API for every model.'},
+{q:'StandardScaler makes each feature…',o:['between 0 and 100','mean 0 and std 1','an integer','a category'],a:1,e:'That way no feature dominates just because of its units.'}
+]},
+{id:'dl',name:'Neural networks',sub:'Neurons, activations, backprop, your first network',L:[
+{id:'neuron',t:'A single neuron',b:`<p>An artificial neuron does a dot product, adds a bias, then squashes the result with an <b>activation function</b>. The sigmoid squashes any number into 0–1, like a probability.</p><pre>z = w · x + b
+output = sigmoid(z) = 1 / (1 + e^(-z))</pre>`,task:'Write <code>sigmoid(z)</code> and <code>neuron(x, w, b)</code> with NumPy.',c:`import numpy as np\n\ndef sigmoid(z):\n    pass\n\ndef neuron(x, w, b):\n    pass\n\nprint(neuron(np.array([1.0, 2.0]), np.array([0.5, -0.25]), 0.0))\n`,x:`import numpy as np
+assert abs(sigmoid(0) - 0.5) < 1e-9, "sigmoid(0) should be 0.5: 1 / (1 + np.exp(-z))"
+v = neuron(np.array([1.0, 2.0]), np.array([0.5, 0.5]), 1.0)
+assert abs(v - 1 / (1 + np.exp(-2.5))) < 1e-9, "neuron should return sigmoid(np.dot(x, w) + b)"`,h:'return 1 / (1 + np.exp(-z)) and return sigmoid(np.dot(x, w) + b)',s:`import numpy as np\n\ndef sigmoid(z):\n    return 1 / (1 + np.exp(-z))\n\ndef neuron(x, w, b):\n    return sigmoid(np.dot(x, w) + b)\n\nprint(neuron(np.array([1.0, 2.0]), np.array([0.5, -0.25]), 0.0))`},
+{id:'relu',t:'Activation functions',b:`<p>Without activations, stacking layers would still just be one big straight line. The most used one today is <b>ReLU</b>: keep positives, zero out negatives.</p><pre>relu(z) = max(0, z)
+np.maximum(0, z)   # works on whole arrays</pre><p><b>Softmax</b> turns a list of scores into probabilities that add up to 1. Chatbots use it to pick the next word.</p><pre>softmax(z) = e^z / sum(e^z)</pre>`,task:'Write <code>relu(z)</code> and <code>softmax(z)</code> for NumPy arrays.',c:`import numpy as np\n\ndef relu(z):\n    pass\n\ndef softmax(z):\n    pass\n\nprint(relu(np.array([-2, 0, 3])))\nprint(softmax(np.array([1.0, 2.0, 3.0])))\n`,x:`import numpy as np
+assert np.array_equal(relu(np.array([-2, 0, 3])), [0, 0, 3]), "relu should be np.maximum(0, z)"
+p = softmax(np.array([1.0, 2.0, 3.0]))
+assert abs(p.sum() - 1) < 1e-9 and p[2] > p[1] > p[0], "softmax should be np.exp(z) / np.exp(z).sum()"`,h:'np.maximum(0, z) ; e = np.exp(z - z.max()); return e / e.sum()',s:`import numpy as np\n\ndef relu(z):\n    return np.maximum(0, z)\n\ndef softmax(z):\n    e = np.exp(z - z.max())\n    return e / e.sum()\n\nprint(relu(np.array([-2, 0, 3])))\nprint(softmax(np.array([1.0, 2.0, 3.0])))`},
+{id:'trainneuron',t:'Train a neuron',b:`<p>Now combine neuron + gradient descent. We teach one neuron the OR gate: output 1 if either input is 1. For a sigmoid neuron with this loss, the gradient is neat: <code>error = pred - y</code>.</p><pre>dw = X.T @ error / n
+db = error.mean()</pre>`,task:'Fill in the two update lines. When it works, every prediction rounds to the right answer.',c:`import numpy as np\nX = np.array([[0, 0], [0, 1], [1, 0], [1, 1]], dtype=float)\ny = np.array([0, 1, 1, 1], dtype=float)\n\nw = np.zeros(2)\nb = 0.0\nlr = 1.0\nfor step in range(1000):\n    pred = 1 / (1 + np.exp(-(X @ w + b)))\n    error = pred - y\n    dw = X.T @ error / len(y)\n    db = error.mean()\n    w =   # update\n    b =   # update\n\nfinal = np.round(1 / (1 + np.exp(-(X @ w + b))))\nprint(final)\n`,x:`import numpy as np
+assert np.array_equal(final, [0, 1, 1, 1]), f"Predictions should be [0, 1, 1, 1], got {final}"`,h:'w = w - lr * dw; b = b - lr * db',s:`import numpy as np\nX = np.array([[0, 0], [0, 1], [1, 0], [1, 1]], dtype=float)\ny = np.array([0, 1, 1, 1], dtype=float)\nw = np.zeros(2)\nb = 0.0\nlr = 1.0\nfor step in range(1000):\n    pred = 1 / (1 + np.exp(-(X @ w + b)))\n    error = pred - y\n    dw = X.T @ error / len(y)\n    db = error.mean()\n    w = w - lr * dw\n    b = b - lr * db\nfinal = np.round(1 / (1 + np.exp(-(X @ w + b))))\nprint(final)`},
+{id:'xor',t:'Project: a network that solves XOR',proj:1,b:`<p>One neuron can't learn XOR (1 if inputs differ). It needs a <b>hidden layer</b>. This is a full 2-layer network with <b>backpropagation</b>: the error flows backwards through the layers using the chain rule, giving every weight its slope.</p><p>Everything's written except the forward pass. Fill in <code>h</code> (hidden layer) and <code>out</code> (output), using <code>sig</code>.</p>`,task:'Complete the forward pass so the network learns XOR: [0, 1, 1, 0].',c:`import numpy as np\nrng = np.random.default_rng(0)\nX = np.array([[0, 0], [0, 1], [1, 0], [1, 1]], dtype=float)\ny = np.array([[0], [1], [1], [0]], dtype=float)\n\nsig = lambda z: 1 / (1 + np.exp(-z))\nW1 = rng.normal(size=(2, 4)); b1 = np.zeros(4)\nW2 = rng.normal(size=(4, 1)); b2 = np.zeros(1)\nlr = 1.0\n\nfor step in range(5000):\n    # forward pass\n    h =     # sig of X @ W1 + b1\n    out =   # sig of h @ W2 + b2\n    # backward pass\n    d_out = (out - y) * out * (1 - out)\n    d_h = (d_out @ W2.T) * h * (1 - h)\n    W2 -= lr * h.T @ d_out; b2 -= lr * d_out.sum(0)\n    W1 -= lr * X.T @ d_h;   b1 -= lr * d_h.sum(0)\n\nfinal = np.round(out).ravel()\nprint(final)\n`,x:`import numpy as np
+assert np.array_equal(final, [0, 1, 1, 0]), f"Network should output [0, 1, 1, 0], got {final}"`,h:'h = sig(X @ W1 + b1); out = sig(h @ W2 + b2)',s:`import numpy as np\nrng = np.random.default_rng(0)\nX = np.array([[0, 0], [0, 1], [1, 0], [1, 1]], dtype=float)\ny = np.array([[0], [1], [1], [0]], dtype=float)\nsig = lambda z: 1 / (1 + np.exp(-z))\nW1 = rng.normal(size=(2, 4)); b1 = np.zeros(4)\nW2 = rng.normal(size=(4, 1)); b2 = np.zeros(1)\nlr = 1.0\nfor step in range(5000):\n    h = sig(X @ W1 + b1)\n    out = sig(h @ W2 + b2)\n    d_out = (out - y) * out * (1 - out)\n    d_h = (d_out @ W2.T) * h * (1 - h)\n    W2 -= lr * h.T @ d_out; b2 -= lr * d_out.sum(0)\n    W1 -= lr * X.T @ d_h;   b1 -= lr * d_h.sum(0)\nfinal = np.round(out).ravel()\nprint(final)`},
+{id:'mlp',t:'Neural nets in a library',b:`<p>You just built backprop by hand, which is exactly what PyTorch automates. scikit-learn has a small neural network too: <code>MLPClassifier</code>. <code>hidden_layer_sizes=(64,)</code> means one hidden layer of 64 neurons.</p><p>Next stop after this course: <b>PyTorch</b> on your own computer or Google Colab (free GPU). See the roadmap.</p>`,task:'Train an <code>MLPClassifier</code> on the digits and set <code>acc</code> to test accuracy of 0.95+.',c:`from sklearn.datasets import load_digits\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.neural_network import MLPClassifier\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.pipeline import make_pipeline\n\nX, y = load_digits(return_X_y=True)\nX_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.25, random_state=0)\n\nnet = make_pipeline(StandardScaler(), MLPClassifier(hidden_layer_sizes=(64,), max_iter=500, random_state=0))\n# fit it\n\nacc = \nprint("Accuracy:", acc)\n`,x:`assert acc >= 0.95, f"acc should be 0.95 or more, got {acc}"`,h:'net.fit(X_tr, y_tr); acc = net.score(X_te, y_te)',s:`from sklearn.datasets import load_digits\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.neural_network import MLPClassifier\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.pipeline import make_pipeline\n\nX, y = load_digits(return_X_y=True)\nX_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.25, random_state=0)\nnet = make_pipeline(StandardScaler(), MLPClassifier(hidden_layer_sizes=(64,), max_iter=500, random_state=0))\nnet.fit(X_tr, y_tr)\nacc = net.score(X_te, y_te)\nprint("Accuracy:", acc)`}
+],Q:[
+{q:'A neuron computes…',o:['a sort','activation(w · x + b)','a random number','the mean'],a:1,e:'Weighted sum + bias, then an activation.'},
+{q:'ReLU(-3) is…',o:['-3','3','0','1'],a:2,e:'Negatives become 0.'},
+{q:'Why can\'t one neuron learn XOR?',o:['It\'s too slow','XOR can\'t be split by a single straight line','XOR is random','It can'],a:1,e:'You need a hidden layer to bend the boundary.'},
+{q:'Backpropagation is…',o:['deleting bad data','using the chain rule to get each weight\'s gradient','a type of chart','a dataset'],a:1,e:'It sends the error backwards through the layers.'},
+{q:'Softmax outputs…',o:['probabilities that add up to 1','only 0 or 1','negative numbers','the input unchanged'],a:0,e:'That\'s why it\'s used for picking classes or next words.'}
+]}
+];
+
+const EXAM=[...T.flatMap(t=>t.Q.slice(0,3).map(q=>({...q,tr:t.name}))),
+{q:'Which is the correct order of the ML workflow?',o:['Predict → split → fit','Get data → split → fit on train → evaluate on test','Fit → get data → evaluate','Evaluate → fit → predict'],a:1,e:'Never evaluate on the data you trained on.',tr:'Machine learning'},
+{q:'What does <code>model.fit(X, y)</code> do?',o:['Draws a chart','Learns parameters from the data','Splits the data','Deletes the model'],a:1,e:'fit = train.',tr:'Machine learning'}];
+
+const RES=[
+{st:'Python',items:[
+['Python official tutorial','https://docs.python.org/3/tutorial/','The free official guide from the people who make Python.'],
+['CS50’s Introduction to Programming with Python (Harvard)','https://cs50.harvard.edu/python/','Full free video course with problem sets.'],
+['Automate the Boring Stuff with Python','https://automatetheboringstuff.com/','Free online book, very beginner friendly.'],
+['Kaggle Learn: Python','https://www.kaggle.com/learn/python','Short hands-on lessons in the browser.']]},
+{st:'Data tools',items:[
+['Kaggle Learn: pandas and Data Visualization','https://www.kaggle.com/learn','Free micro-courses with real datasets.'],
+['NumPy: absolute beginners guide','https://numpy.org/doc/stable/user/absolute_beginners.html','Official NumPy starter guide.'],
+['pandas: 10 minutes to pandas','https://pandas.pydata.org/docs/user_guide/10min.html','Official quick tour.']]},
+{st:'Math',items:[
+['3Blue1Brown: Essence of linear algebra','https://www.3blue1brown.com/topics/linear-algebra','Beautiful visual intuition for vectors and matrices.'],
+['3Blue1Brown: Essence of calculus','https://www.3blue1brown.com/topics/calculus','Derivatives without the pain.'],
+['Khan Academy: statistics and probability','https://www.khanacademy.org/math/statistics-probability','Free practice for stats.']]},
+{st:'Machine learning',items:[
+['Google Machine Learning Crash Course','https://developers.google.com/machine-learning/crash-course','Free, practical, from Google.'],
+['Machine Learning Specialization (Andrew Ng)','https://www.coursera.org/specializations/machine-learning-introduction','The classic ML course. Audit the videos for free.'],
+['scikit-learn user guide','https://scikit-learn.org/stable/user_guide.html','The docs for every model you used here.'],
+['Kaggle Learn: Intro to Machine Learning','https://www.kaggle.com/learn/intro-to-machine-learning','Build models on real competitions.']]},
+{st:'Deep learning and AI',items:[
+['Neural Networks: Zero to Hero (Andrej Karpathy)','https://karpathy.ai/zero-to-hero.html','Build neural nets and a GPT from scratch. Free videos.'],
+['Practical Deep Learning for Coders (fast.ai)','https://course.fast.ai/','Free top-down deep learning course.'],
+['3Blue1Brown: Neural networks','https://www.3blue1brown.com/topics/neural-networks','How neural nets and transformers work, visually.'],
+['PyTorch tutorials','https://pytorch.org/tutorials/','Official PyTorch learning path.'],
+['Hugging Face courses','https://huggingface.co/learn','Free courses on LLMs, NLP and AI agents.'],
+['Google Colab','https://colab.research.google.com/','Free notebooks with a GPU for training bigger models.']]}
+];
+
+const ROAD=[
+{t:'Python foundations',w:'2–4 weeks',d:'Variables, logic, loops, functions, data structures, classes. Build small scripts every day.',ln:'py'},
+{t:'Data with Python',w:'2–3 weeks',d:'NumPy, pandas and matplotlib: load, clean, explore and plot real data. Do a Kaggle dataset end to end.',ln:'data'},
+{t:'Math that ML actually uses',w:'3–4 weeks, then ongoing',d:'Vectors and matrices, mean and variance, probability, derivatives and gradient descent. Learn it alongside code, not before.',ln:'math'},
+{t:'Classic machine learning',w:'4–6 weeks',d:'Regression, classification, trees, clustering, train/test splits, metrics, overfitting, pipelines. Use scikit-learn.',ln:'ml'},
+{t:'Deep learning',w:'6–8 weeks',d:'Neurons, backprop, then PyTorch: CNNs for images, then transformers. Train on Google Colab’s free GPU.',ln:'dl'},
+{t:'Specialise and build',w:'ongoing',d:'Pick one: LLMs and AI apps (Hugging Face, prompting, fine-tuning, RAG), computer vision, or MLOps. Build 3 portfolio projects and put them on GitHub.'}
+];
+
+const BADGES=[
+{id:'first',n:'First line',d:'Pass your first lesson',f:s=>cnt(s)>=1},
+{id:'five',n:'On a roll',d:'Pass 5 lessons',f:s=>cnt(s)>=5},
+{id:'py',n:'Pythonista',d:'Finish Python basics',f:s=>trackDone(s,'py')},
+{id:'data',n:'Data wrangler',d:'Finish Python for data',f:s=>trackDone(s,'data')},
+{id:'math',n:'Gradient climber',d:'Finish Math for ML',f:s=>trackDone(s,'math')},
+{id:'ml',n:'Model maker',d:'Finish Machine learning',f:s=>trackDone(s,'ml')},
+{id:'dl',n:'Neural net builder',d:'Finish Neural networks',f:s=>trackDone(s,'dl')},
+{id:'perfect',n:'Perfect quiz',d:'Score 100% on any quiz',f:s=>Object.values(s.quiz).some(v=>v===1)},
+{id:'nohint',n:'No hints needed',d:'Pass 10 lessons without opening a hint',f:s=>Object.values(s.done).filter(v=>v===2).length>=10},
+{id:'s3',n:'3-day streak',d:'Learn 3 days in a row',f:s=>s.best>=3},
+{id:'s7',n:'Week warrior',d:'Learn 7 days in a row',f:s=>s.best>=7},
+{id:'grad',n:'Graduate',d:'Pass the final exam (80%+)',f:s=>(s.quiz.exam||0)>=.8}
+];
+const LEVELS=['Newbie','Script kid','Coder','Data tinkerer','Analyst','Model trainer','ML engineer','AI builder','Researcher','AI wizard'];
+
+/* ================= STATE ================= */
+const KEY='stepwise-v1';
+const FRESH=()=>({done:{},quiz:{},xp:0,days:[],best:0,drafts:{},hinted:{},badges:[],xpDay:{},prof:{name:'',av:0,skin:'midnight',goal:50}});
+let S=FRESH();
+try{const o=JSON.parse(localStorage.getItem(KEY)||'{}');Object.assign(S,o);S.prof={...FRESH().prof,...(o.prof||{})};S.xpDay=S.xpDay||{}}catch(e){}
+const skin=()=>document.documentElement.dataset.skin=S.prof.skin;skin();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const ALL=T.flatMap(t=>t.L.map(l=>({...l,tr:t})));
+const cnt=s=>ALL.filter(l=>s.done[l.id]).length;
+const trackDone=(s,id)=>{const t=T.find(x=>x.id===id);return t.L.every(l=>s.done[l.id])&&s.quiz[id]!=null};
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+function streak(){const set=new Set(S.days);let n=0;const d=new Date();if(!set.has(today()))d.setDate(d.getDate()-1);for(;;){const k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');if(set.has(k)){n++;d.setDate(d.getDate()-1)}else break}return n}
+function addXP(n,why){S.xp+=n;const t=today();const was=S.xpDay[t]||0;S.xpDay[t]=was+n;if(was<S.prof.goal&&S.xpDay[t]>=S.prof.goal)setTimeout(()=>{toast('Daily goal reached!',1);confetti()},900);const lv0=Math.floor((S.xp-n)/150);if(Math.floor(S.xp/150)>lv0)setTimeout(()=>{toast('Level up! You are now Level '+(Math.floor(S.xp/150)+1),1);confetti()},500);if(!S.days.includes(t))S.days.push(t);S.best=Math.max(S.best,streak());const nb=BADGES.filter(b=>!S.badges.includes(b.id)&&b.f(S));nb.forEach(b=>S.badges.push(b.id));save();stats();toast(`+${n} XP · ${why}`);nb.forEach((b,i)=>setTimeout(()=>{toast('Badge unlocked: '+b.n,1);confetti()},1600*(i+1)))}
+const lvl=()=>Math.floor(S.xp/150);
+
+/* ================= UI ================= */
+const $=id=>document.getElementById(id),app=$('app');
+const AVC=['#3fd0b8','#ff8fb1','#f5c451','#8ab4ff','#b8f27c','#ffa26b'];
+const avatar=(sz)=>`<span class="av" style="background:${AVC[S.prof.av%6]};${sz?`width:${sz}px;height:${sz}px;font-size:${sz/2.4}px`:''}">${esc((S.prof.name||'You').trim()[0]?.toUpperCase()||'Y')}</span>`;
+function stats(){const l=lvl(),inLv=S.xp%150,st=streak();$('stats').innerHTML=`<span class="pill" title="Daily streak: days in a row you earned XP">${flame()} ${st} day${st===1?'':'s'}</span><span class="pill" title="Total experience points">${star()} ${S.xp} XP</span><span title="Level progress" style="display:grid;gap:3px;font-size:12px">Level ${l+1} · ${LEVELS[Math.min(l,9)]} · ${inLv}/150<span class="lvl"><b style="width:${inLv/150*100}%"></b></span></span><a class="me" href="#profile" title="Your profile">${avatar()}</a>`}
+const flame=()=>`<svg width="16" height="16" viewBox="0 0 24 24"><path fill="#ff7a3d" d="M12 2s5 5 5 10a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-5 1-8.5z"/></svg>`;
+const star=()=>`<svg width="16" height="16" viewBox="0 0 24 24"><path fill="#f2b705" d="M12 2l3 7 7 .6-5.3 4.7 1.6 7.2L12 17.8 5.7 21.5l1.6-7.2L2 9.6 9 9z"/></svg>`;
+let tt;function toast(m,big){document.querySelectorAll('.toast').forEach(e=>e.remove());const d=document.createElement('div');d.className='toast pop';d.innerHTML=(big?star():'')+esc(m);document.body.append(d);clearTimeout(tt);tt=setTimeout(()=>d.remove(),2400)}
+function confetti(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const c=$('cf'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;const cols=['#ff4a1c','#f2b705','#0b7a43','#111','#3d8bfd'];const P=Array.from({length:140},()=>({x:innerWidth/2,y:innerHeight/2,vx:(Math.random()-.5)*16,vy:Math.random()*-14-4,r:Math.random()*6+3,c:cols[Math.random()*5|0],a:Math.random()*6}));let f=0;(function tick(){x.clearRect(0,0,c.width,c.height);P.forEach(p=>{p.vy+=.45;p.x+=p.vx;p.y+=p.vy;p.a+=.2;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-p.r/2,-p.r/2,p.r,p.r*1.6);x.restore()});if(++f<110)requestAnimationFrame(tick);else x.clearRect(0,0,c.width,c.height)})()}
+const nextLesson=()=>ALL.find(l=>!S.done[l.id])||ALL[0];
+const tpct=t=>Math.round(t.L.filter(l=>S.done[l.id]).length/t.L.length*100);
+
+function home(){const nl=nextLesson(),pct=Math.round(cnt(S)/ALL.length*100);
+app.innerHTML=`<section class="hero"><div><h1>Learn Python. Then build AI.</h1><p>A free, hands-on path from your first <code>print()</code> to training neural networks. Read a short lesson, write real code, get instant feedback, level up.</p><div class="btns"><button class="pri" id="go">${cnt(S)?'Continue':'Start learning'}: ${esc(nl.t)}</button><button onclick="location.hash='roadmap'">See the roadmap</button></div><p style="font-size:15px;margin-top:22px">${ALL.length} coding lessons · ${T.length} quizzes · 1 final exam · ${BADGES.length} badges · ${pct}% complete</p></div>
+<div class="path">${T.map((t,i)=>`<a href="#t-${t.id}"><span class="n">${i+1}</span><span><b>${t.name}</b><small>${t.sub}</small><span class="meter"><b style="width:${tpct(t)}%"></b></span></span><span class="pc">${tpct(t)}%</span></a>`).join('')}</div></section>
+<section class="sec"><h2>Your course</h2><div class="grid">${T.map(trackCard).join('')}</div></section>`;
+$('go').onclick=()=>location.hash='l-'+nl.id}
+const trackCard=t=>`<div class="card" id="t-${t.id}"><h3>${t.name}</h3><div class="status">${t.sub}</div><ul class="les">${t.L.map(l=>`<li><a href="#l-${l.id}"><span class="dot ${S.done[l.id]?'y':''}">${S.done[l.id]?'✓':''}</span>${l.t}${l.proj?'<span class="tag">Project</span>':''}</a></li>`).join('')}<li><a href="#q-${t.id}"><span class="dot ${S.quiz[t.id]!=null?'y':''}">${S.quiz[t.id]!=null?'✓':''}</span>Quiz${S.quiz[t.id]!=null?` · best ${Math.round(S.quiz[t.id]*100)}%`:''}<span class="tag">Quiz</span></a></li></ul></div>`;
+
+/* ---- lesson ---- */
+let cur=null;
+function lesson(id){const i=ALL.findIndex(l=>l.id===id);if(i<0)return home();const l=cur=ALL[i],prev=ALL[i-1],next=ALL[i+1];
+const code=S.drafts[id]??l.c;
+app.innerHTML=`<div class="lesson"><div class="lpane"><div class="ltop"><div class="crumb"><a href="#home">${l.tr.name}</a> · Lesson ${l.tr.L.findIndex(x=>x.id===l.id)+1} of ${l.tr.L.length}${S.done[id]?' · ✓ done':''}</div>${'speechSynthesis' in window?`<div class="tts"><button id="listen" aria-label="Read this lesson out loud">🔊 Listen</button><button id="rate" aria-label="Reading speed">${TTS.rate}×</button></div>`:''}</div><h2>${l.t}</h2>${l.b}<div class="task"><h3>Your task</h3><div>${l.task}</div></div><div id="hintbox"></div><div class="navl">${prev?`<a href="#l-${prev.id}">← ${prev.t}</a>`:'<span></span>'}${next&&next.tr===l.tr?`<a href="#l-${next.id}">${next.t} →</a>`:`<a href="#q-${l.tr.id}">Take the ${l.tr.name} quiz →</a>`}</div></div>
+<div class="ide"><div class="edwrap"><div class="edtop"><span>main.py</span><span id="pystat">Python loading…</span></div><textarea id="ed" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Code editor">${esc(code)}</textarea></div>
+<div class="acts"><button class="pri" id="run">Run ▶</button><button id="hint">Get a hint</button><button id="sol">Solution</button><button id="reset">Reset</button></div>
+<div id="res"></div><div class="out" aria-live="polite"><div class="status">Output · Ctrl/⌘ + Enter to run</div><pre id="out"></pre><div id="imgs"></div></div></div></div>`;
+const ed=$('ed');
+ed.addEventListener('keydown',e=>{if(e.key==='Tab'){e.preventDefault();const s=ed.selectionStart;ed.setRangeText('    ',s,ed.selectionEnd,'end');draft()}else if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();run()}else if(e.key==='Enter'){const s=ed.selectionStart,line=ed.value.slice(0,s).split('\n').pop();let ind=line.match(/^ */)[0];if(/:\s*$/.test(line))ind+='    ';e.preventDefault();ed.setRangeText('\n'+ind,s,ed.selectionEnd,'end');draft()}});
+ed.addEventListener('input',draft);
+$('run').onclick=run;
+$('hint').onclick=()=>{S.hinted[id]=1;save();$('hintbox').innerHTML=`<div class="hint"><b>Hint:</b> <code>${esc(l.h)}</code></div>`};
+$('sol').onclick=()=>{$('hintbox').innerHTML=`<div class="hint"><b>One solution</b> (try it yourself first! Viewing it gives half XP)<pre>${esc(l.s)}</pre><button id="usesol">Put it in the editor</button></div>`;S.hinted[id]=2;save();$('usesol').onclick=()=>{ed.value=l.s;draft()}};
+$('reset').onclick=()=>{ed.value=l.c;draft()};
+pyStatus()}
+function draft(){if(!cur)return;S.drafts[cur.id]=$('ed').value;save()}
+
+/* ---- python ---- */
+let py=null,pyP=null;
+const HELPER=`
+import sys, io, json, traceback, base64, os
+os.environ["MPLBACKEND"] = "AGG"
+def __run(code, test):
+    res = {"out": "", "err": "", "ok": None, "msg": "", "imgs": []}
+    buf = io.StringIO()
+    old = sys.stdout, sys.stderr
+    sys.stdout = sys.stderr = buf
+    g = {"__name__": "__main__"}
+    try:
+        exec(compile(code, "main.py", "exec"), g)
+    except SyntaxError as e:
+        res["err"] = f"Line {e.lineno}: SyntaxError: {e.msg}"
+    except BaseException as e:
+        ln = [f.lineno for f in traceback.extract_tb(e.__traceback__) if f.filename == "main.py"]
+        res["err"] = (f"Line {ln[-1]}: " if ln else "") + f"{type(e).__name__}: {e}"
+    finally:
+        sys.stdout, sys.stderr = old
+    res["out"] = buf.getvalue()
+    if test and not res["err"]:
+        g["out"] = res["out"]; g["__code"] = code
+        try:
+            exec(test, g); res["ok"] = True
+        except AssertionError as e:
+            res["ok"] = False; res["msg"] = str(e) or "Not quite yet."
+        except Exception as e:
+            res["ok"] = False; res["msg"] = f"{type(e).__name__}: {e}"
+    if "matplotlib.pyplot" in sys.modules:
+        plt = sys.modules["matplotlib.pyplot"]
+        for n in plt.get_fignums():
+            b = io.BytesIO(); plt.figure(n).savefig(b, format="png", dpi=90, bbox_inches="tight")
+            res["imgs"].append(base64.b64encode(b.getvalue()).decode())
+        plt.close("all")
+    return json.dumps(res)
+`;
+function pyStatus(t){const e=$('pystat');if(e)e.textContent=t||(py?'Python 3 ready':'Python loading…')}
+const NOPY='this claude.ai page blocks Python downloads. Double-click "Start Stepwise" in your stepwise-academy folder to code with Python running.';let pyErr='';{const of=window.fetch;window.fetch=(u,...a)=>of(u,...a).catch(e=>{pyErr='fetch failed '+String(u?.url||u).slice(-60);throw e})}for(const k of['error','warn']){const o=console[k];console[k]=(...a)=>{if(!/^fetch failed/.test(pyErr))pyErr=a.map(String).join(' ').slice(0,160);o.apply(console,a)}}addEventListener('securitypolicyviolation',e=>{pyErr='blocked '+e.violatedDirective+' '+e.blockedURI});addEventListener('error',e=>{pyErr=e.message||pyErr});addEventListener('unhandledrejection',e=>{pyErr=String(e.reason?.message||e.reason)});
+function loadPy(){if(!pyP)pyP=(async()=>{if(!window.loadPyodide)throw Error('Python script was blocked');
+try{await WebAssembly.compile(new Uint8Array([0,97,115,109,1,0,0,0]))}catch(e){throw Error('WebAssembly blocked: '+e.message)}
+pyStatus('Downloading Python…');if(!/^(127\.0\.0\.1|localhost)$/.test(location.hostname)&&location.protocol!=='file:'){try{await fetch('https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide-lock.json',{method:'HEAD'})}catch(e){throw Error(NOPY)}}const tk=setInterval(()=>{if(pyErr&&!py)pyStatus('Loading… '+pyErr)},1000);const to=new Promise((_,j)=>setTimeout(()=>j(Error('timed out'+(pyErr?': '+pyErr:''))),90000));
+py=await Promise.race([loadPyodide({indexURL:'https://cdn.jsdelivr.net/pyodide/v0.26.4/full/'}),to]);clearInterval(tk);await py.runPythonAsync(HELPER);pyStatus();return py})().catch(e=>{pyP=null;pyStatus(e.message===NOPY?'Python off on claude.ai':'Python failed: '+e.message);throw e});return pyP}
+async function run(){const l=cur,b=$('run'),code=$('ed').value;b.disabled=true;$('res').innerHTML='';$('out').textContent='';$('imgs').innerHTML='';
+try{await loadPy();pyStatus('Installing libraries…');await py.loadPackagesFromImports(code+'\n'+l.x);pyStatus('Running…');await new Promise(r=>setTimeout(r,20));
+const r=JSON.parse(py.globals.get('__run')(code,l.x));pyStatus();last={...r,id:l.id};
+$('out').textContent=r.out+(r.err?(r.out?'\n':'')+r.err:'')||'(no output)';
+$('imgs').innerHTML=r.imgs.map(s=>`<img alt="Your chart" src="data:image/png;base64,${s}">`).join('');
+if(r.err)$('res').innerHTML=`<div class="res bad">Error. Read the last line of the output, it says what went wrong and where.</div>`;
+else if(r.ok){const first=!S.done[l.id],h=S.hinted[l.id],xp=h===2?10:l.proj?40:20;S.done[l.id]=S.done[l.id]||(h?1:2);if(first){addXP(xp,'Lesson passed');confetti()}save();
+const i=ALL.indexOf(l),nx=ALL[i+1],nh=nx&&nx.tr===l.tr?'#l-'+nx.id:'#q-'+l.tr.id;
+$('res').innerHTML=`<div class="res ok">✓ ${['Nice work!','Nailed it!','Correct!','You got it!','Clean!'][Math.random()*5|0]}${first?` +${xp} XP`:''}<button class="pri" onclick="location.hash='${nh}'">Next →</button></div>`}
+else $('res').innerHTML=`<div class="res bad">✗ ${esc(r.msg)}</div>`;
+if(r.ok){pipFace()}else{pipFace('sad');nudge(r.err?'Got an error? Tap me and I\'ll help you read it!':'Close! Want a hint from me?')}}
+catch(e){$('out').textContent=e.message===NOPY?'Python can\'t run inside claude.ai: '+NOPY:'Could not run Python: '+e.message;if(e.message!==NOPY)pyStatus('Error')}
+b.disabled=false}
+
+/* ---- quiz ---- */
+function quiz(qs,key,title){let i=0,score=0,locked=false;const order=qs.map(q=>{const idx=q.o.map((_,k)=>k).sort(()=>Math.random()-.5);return{...q,o:idx.map(k=>q.o[k]),a:idx.indexOf(q.a)}});
+const draw=()=>{if(i>=order.length)return done();const q=order[i];locked=false;
+app.innerHTML=`<div class="quiz"><div class="crumb"><a href="#home">Course</a> · ${esc(title)}</div><h2>${title}</h2><div class="status">Question ${i+1} of ${order.length} · score ${score}</div><div class="qbar"><b style="width:${i/order.length*100}%"></b></div><h3>${q.q}</h3>${q.o.map((o,k)=>`<button class="opt" data-k="${k}">${o}</button>`).join('')}<div id="qx"></div></div>`;
+app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(locked)return;locked=true;const k=+b.dataset.k,ok=k===q.a;if(ok)score++;b.classList.add(ok?'r':'w');app.querySelectorAll('.opt')[q.a].classList.add('r');
+$('qx').innerHTML=`<div class="res ${ok?'ok':'bad'}" style="margin-top:12px">${ok?'✓ Correct.':'✗ Not quite.'} ${q.e}<button class="pri" id="qn">${i+1<order.length?'Next':'See results'} →</button></div>`;$('qn').onclick=()=>{i++;draw()};$('qn').focus()})};
+const done=()=>{const p=score/order.length,prevBest=S.quiz[key];const first=prevBest==null;S.quiz[key]=Math.max(prevBest??0,p);save();
+const xp=first?score*5+(p===1?25:0):(p>prevBest?10:0);if(xp)addXP(xp,p===1?'Perfect score!':'Quiz done');if(p>=.8)confetti();
+const pass=key==='exam'?p>=.8:true;
+app.innerHTML=`<div class="quiz" style="text-align:center"><h2>${title}</h2><div class="big">${score}/${order.length}</div><p>${p===1?'Perfect! You really know this.':p>=.8?'Great job!':p>=.5?'Good start. Review the lessons and try again.':'Keep going: re-read the lessons, then retry.'}</p>${key==='exam'&&pass?`<div class="card" style="text-align:start;border-color:var(--gold)"><h3>Certificate of completion</h3><p>Finished the Stepwise Python to AI path with ${Math.round(p*100)}% on the final exam, ${esc(today())}. Next: the roadmap’s stage 5 and 6, on PyTorch and real projects.</p></div>`:''}<div class="btns" style="justify-content:center"><button onclick="location.reload()">Retry</button><button class="pri" onclick="location.hash='home'">Back to course</button></div></div>`};
+draw()}
+
+/* ---- pages ---- */
+function roadmap(){app.innerHTML=`<h1>The roadmap: zero to AI</h1><p style="max-width:44em;color:var(--mut);font-size:18px">The common path that most free AI curricula follow. Stages 1–5 are taught on this site; stage 6 is where you go build on your own machine. Plan about an hour a day; times are rough guides.</p><div class="steps" style="margin-top:24px">${ROAD.map((r,i)=>`<div class="step"><span class="n">${i+1}</span><div><h3>${r.t}</h3><div class="wk">${r.w}</div><p>${r.d}</p>${r.ln?`<a href="#t-${r.ln}" onclick="event.preventDefault();location.hash='home';setTimeout(()=>document.getElementById('t-${r.ln}')?.scrollIntoView(),50)">Go to these lessons →</a> · <a href="#resources">Free resources</a>`:`<a href="#resources">Where to go next →</a>`}</div></div>`).join('')}</div>`}
+function resources(){app.innerHTML=`<h1>Free resources</h1><p style="max-width:44em;color:var(--mut);font-size:18px">Hand-picked free courses, books and docs to go deeper after each stage. All free to use (Coursera: choose “audit”).</p>${RES.map(g=>`<section class="sec"><h2>${g.st}</h2><div class="grid">${g.items.map(([n,u,d])=>`<a class="card" href="${u}" target="_blank" rel="noopener" style="text-decoration:none;color:var(--ink)"><h3 style="color:var(--ac)">${n}</h3><div>${d}</div><div class="status">${new URL(u).host}</div></a>`).join('')}</div></section>`).join('')}`}
+function badges(){const ic=g=>`<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="20" fill="${g?'#f5c451':'#777'}"/><path d="M24 12l3.5 8 8.5.7-6.5 5.6 2 8.4L24 30.3 16.5 34.7l2-8.4-6.5-5.6 8.5-.7z" fill="#fff"/></svg>`;
+const P=S.prof,td=S.xpDay[today()]||0,gp=Math.min(1,td/P.goal),SK=[['midnight','Midnight','#3fd0b8','#0b1a1d'],['royal','Royal','#ff8fb1','#100f26'],['gold','Black gold','#e9c46a','#0f0f10'],['ember','Ember light','#ff4a1c','#ffffff']];
+app.innerHTML=`<section class="hero" style="grid-template-columns:auto minmax(0,1fr);align-items:center">${avatar(110)}<div><h1 style="margin:0">${esc(P.name||'Your profile')}</h1><p style="margin:.3em 0 0">Level ${lvl()+1} · ${LEVELS[Math.min(lvl(),9)]} · ${S.xp} XP · ${150-S.xp%150} XP to Level ${lvl()+2}</p></div></section>
+<section class="sec grid">
+<div class="card"><h3>Today’s goal</h3><div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap"><div class="ring" style="background:conic-gradient(var(--ac) ${gp*360}deg,var(--line) 0)"><span style="background:var(--card);width:92px;height:92px;border-radius:50%;display:grid;place-items:center">${td}/${P.goal}</span></div><div><label for="pgoal">Daily XP goal</label><br><select id="pgoal" class="pin" style="width:auto">${[[20,'Chill · 20 XP'],[50,'Steady · 50 XP'],[100,'Serious · 100 XP'],[200,'Beast mode · 200 XP']].map(([v,t])=>`<option value="${v}" ${P.goal==v?'selected':''}>${t}</option>`).join('')}</select></div></div></div>
+<div class="card"><h3>You</h3><label for="pname">Display name</label><br><input id="pname" class="pin" maxlength="24" value="${esc(P.name)}" placeholder="Your name"><p style="margin:12px 0 6px">Avatar colour</p><div class="avs">${AVC.map((c,i)=>`<button data-a="${i}" class="${P.av===i?'on':''}" aria-label="Avatar colour ${i+1}"><span class="av" style="background:${c}"></span></button>`).join('')}</div></div>
+<div class="card"><h3>Theme</h3><div class="skins">${SK.map(([k,n,c,bg])=>`<button data-s="${k}" class="${P.skin===k?'on':''}" style="background:${bg};color:${k==='ember'?'#111':'#fff'}"><i style="background:${c}"></i>${n}</button>`).join('')}</div></div>${'speechSynthesis' in window?`<div class="card"><h3>Listen voice</h3><label for="vsel">Voice that reads lessons</label><select id="vsel" style="width:100%;margin:6px 0 10px"><option value="">Auto (best available)</option>${ttsVoices().map(v=>`<option ${localStorage.getItem('sw-voice')===v.name?'selected':''}>${esc(v.name)}</option>`).join('')}</select><button id="vtest">🔊 Test voice</button></div>`:''}
+</section>
+<div class="grid sec">${[['Total XP',S.xp],['Lessons passed',`${cnt(S)} / ${ALL.length}`],['Quizzes taken',Object.keys(S.quiz).length],['Current streak',streak()+' days'],['Best streak',S.best+' days']].map(([a,b])=>`<div class="card"><div class="status">${a}</div><div style="font:800 30px 'Sora',sans-serif">${b}</div></div>`).join('')}</div>
+<section class="sec"><h2>Badges · ${S.badges.length}/${BADGES.length}</h2><div class="badges">${BADGES.map(b=>{const g=S.badges.includes(b.id);return`<div class="bdg ${g?'got':''}">${ic(g)}<b>${b.n}</b><small>${b.d}</small></div>`}).join('')}</div></section><p style="margin-top:30px"><button id="wipe">Reset all progress</button> <span id="wq"></span></p>`;
+$('pname').oninput=e=>{P.name=e.target.value;save();stats()};
+$('pname').onchange=()=>badges();const vs=document.getElementById('vsel');if(vs){vs.onchange=()=>{localStorage.setItem('sw-voice',vs.value);ttsTest()};document.getElementById('vtest').onclick=ttsTest;if(!ttsVoices().length)speechSynthesis.onvoiceschanged=()=>{if(location.hash==='#profile')badges()}}
+$('pgoal').onchange=e=>{P.goal=+e.target.value;save();badges()};
+app.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{P.av=+b.dataset.a;save();stats();badges()});
+app.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{P.skin=b.dataset.s;save();skin();badges()});
+$('wipe').onclick=()=>{$('wq').innerHTML='Sure? <button id="wy">Yes, erase everything</button>';$('wy').onclick=()=>{S=FRESH();save();skin();stats();badges()}}}
+function route(){ttsStop();const h=location.hash.slice(1)||'home';cur=null;last=null;
+document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+h));
+if(h.startsWith('l-'))lesson(h.slice(2));
+else if(h.startsWith('q-')){const t=T.find(x=>x.id===h.slice(2));t?quiz(t.Q,t.id,t.name+' quiz'):home()}
+else if(h==='exam')quiz(EXAM,'exam','Final exam');
+else if(h==='roadmap')roadmap();else if(h==='resources')resources();else if(h==='badges'||h==='profile')badges();
+else if(h.startsWith('t-')){home();document.getElementById(h)?.scrollIntoView()}
+else home();
+if(!h.startsWith('t-'))scrollTo(0,0)}
+
+/* ---- Pip, the AI tutor ---- */
+const pipSVG=(mood)=>`<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" style="fill:var(--ac)"/><ellipse cx="32" cy="36" rx="20" ry="17" fill="#fff"/><circle cx="25" cy="33" r="4" fill="#111"/><circle cx="39" cy="33" r="4" fill="#111"/><circle cx="26.5" cy="31.5" r="1.3" fill="#fff"/><circle cx="40.5" cy="31.5" r="1.3" fill="#fff"/>${mood==='sad'?'<path d="M26 45q6-4 12 0" stroke="#111" stroke-width="2.5" fill="none" stroke-linecap="round"/>':'<path d="M26 42q6 5 12 0" stroke="#111" stroke-width="2.5" fill="none" stroke-linecap="round"/>'}<circle cx="19" cy="40" r="3" fill="#ffb3a0"/><circle cx="45" cy="40" r="3" fill="#ffb3a0"/><path d="M32 2v8" stroke="#111" stroke-width="2.5"/><circle cx="32" cy="3" r="3" fill="#f2b705"/></svg>`;
+let last=null,sampler=null,hist=[],busy=false,dict=null;const sampP=(async()=>{try{sampler=window.claude?.use?(await window.claude.use('sample'))??null:null}catch(e){sampler=null}return sampler})();
+const msgs=$('msgs');
+function pipFace(m){$('pipbtn').innerHTML=pipSVG(m);$('pipface2').innerHTML=pipSVG(m)}
+pipFace();
+function addMsg(role,text){const d=document.createElement('div');d.className='m '+(role==='user'?'u':'a');d.textContent=text;msgs.append(d);msgs.scrollTop=msgs.scrollHeight;return d}
+function nudge(t){const n=$('nudge');if(!$('chat').hidden)return;n.textContent=t;n.hidden=false;clearTimeout(nudge.t);nudge.t=setTimeout(()=>n.hidden=true,6000)}
+function chips(){const c=cur?['Why is my code wrong?','Give me a small hint','Explain this lesson simpler','Give me an extra practice problem']:['What should I learn next?','Quiz me on Python','Explain machine learning like I’m 12'];$('chips').innerHTML=c.map(x=>`<button type="button">${x}</button>`).join('');$('chips').querySelectorAll('button').forEach(b=>b.onclick=()=>ask(b.textContent))}
+function openChat(){$('chat').hidden=false;$('nudge').hidden=true;if(!msgs.children.length)addMsg('a',"Hi! I'm Pip 👋 I can see the lesson you're on and your code. Ask me anything, or tap a button below. I'll guide you to the answer instead of just giving it away, so it actually sticks.");chips();$('cq').focus()}
+$('pipbtn').onclick=()=>$('chat').hidden?openChat():($('chat').hidden=true);
+$('pclose').onclick=()=>$('chat').hidden=true;
+$('nudge').onclick=openChat;
+function context(){const parts=[`Learner progress: ${cnt(S)} of ${ALL.length} lessons passed, level ${lvl()+1}.`];
+if(cur){const ed=$('ed');parts.push(`Current lesson: "${cur.t}" in the "${cur.tr.name}" track.`,`Lesson text: ${cur.b.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').slice(0,1500)}`,`Task: ${cur.task.replace(/<[^>]+>/g,'')}`,`Learner's current code:\n${ed?ed.value:''}`);
+if(last&&last.id===cur.id)parts.push(`Last run output:\n${last.out.slice(0,1500)}`,last.err?`Error: ${last.err}`:'',last.msg?`Checker said: ${last.msg}`:'',last.ok?'The checker PASSED.':'');
+parts.push(`Reference solution (for you only, do NOT reveal it unless the learner explicitly asks for the full answer):\n${cur.s}`)}
+else parts.push('Learner is on the '+(location.hash||'#home')+' page. Tracks in order: '+T.map(t=>t.name).join(' → ')+'.');
+return parts.filter(Boolean).join('\n\n')}
+const SYS=`You are Pip, a friendly, upbeat coding tutor inside a free beginner course that teaches Python and then machine learning. Talk casually and briefly (under 120 words unless asked for more), like a supportive friend. Teach, don't tell: when the learner is stuck, point to the line and the idea that's off, ask a guiding question or give a small hint. Only give a full solution if they clearly ask for it. Use short Python snippets in plain text when useful (no markdown headings, no tables). Point out errors by line number. Celebrate progress. If asked about something off-topic, answer briefly and steer back to learning.`;
+async function ask(q){q=q.trim();if(!q||busy)return;if($('chat').hidden)openChat();addMsg('user',q);$('cq').value='';
+if(!sampler&&window.claude?.use)await Promise.race([sampP,new Promise(r=>setTimeout(r,8000))]);
+if(!sampler){const m=addMsg('a',window.claude?"I'm still waking up 😴 Give me a few seconds and ask again!":"I only live on the claude.ai version of Stepwise 😢 This Mac version runs Python, but it can't reach my brain. Open the claude.ai link to chat with me; the Hint and Solution buttons work here too!");if(!window.claude){const a=document.createElement('a');a.href='https://claude.ai/artifact/32aCxyGG9gbCMjygQZxDzk';a.target='_blank';a.rel='noopener';a.textContent=' Open Pip on claude.ai →';m.append(a)}return}
+busy=true;$('csend').disabled=true;const box=addMsg('a','Thinking…');pipFace();
+hist.push({role:'user',content:q});const convo=hist.slice(-8);
+const input=[{role:'user',content:SYS+'\n\n--- Context ---\n'+context()+'\n\n--- Conversation ---\n'+convo.map(m=>(m.role==='user'?'Learner: ':'Pip: ')+m.content).join('\n')+'\n\nReply as Pip to the learner\'s last message.'}];
+try{const r=await sampler(input,{modelTier:'quick',cache:false,onText:({text})=>{box.textContent=text;msgs.scrollTop=msgs.scrollHeight}});box.textContent=r.text;hist.push({role:'assistant',content:r.text})}
+catch(e){box.textContent=e.code==='rate_limited'?'I need a little breather, try again in a minute.':e.code==='not_granted'?'I need permission to answer. Allow it when asked, then try again.':'Oops, something went wrong'+(e?.message?' ('+String(e.message).slice(0,80)+')':'')+'. Try again?';hist.pop()}
+busy=false;$('csend').disabled=false}
+$('cform').addEventListener('submit',e=>{e.preventDefault();ask($('cq').value)});
+(async()=>{await sampP;
+try{dict=await window.claude?.use?.('dictation')}catch(e){dict=null}
+if(dict){const m=$('mic');m.hidden=false;let on=false;
+dict.onPartial(({text})=>{$('cq').placeholder=text||'Listening…'});
+dict.onFinal(({text})=>{$('cq').value=($('cq').value+' '+text).trim();$('cq').placeholder='Ask Pip anything…'});
+dict.onState(({state})=>{on=state==='listening';m.classList.toggle('on',on);if(!on&&$('cq').value.trim())ask($('cq').value)});
+m.onclick=()=>{if(on){dict.stop().catch(()=>{})}else dict.start().catch(()=>{})}}})();
+
+const TTS={on:false,rate:+(localStorage.getItem('sw-rate')||1)};
+function ttsVoices(){return speechSynthesis.getVoices().filter(x=>/^en/i.test(x.lang))}
+function ttsTest(){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance("Hi! I'll read your lessons out loud.");const v=ttsVoice();if(v)u.voice=v;u.rate=TTS.rate;speechSynthesis.speak(u)}
+function ttsVoice(){const v=ttsVoices(),pick=localStorage.getItem('sw-voice'),m=pick&&v.find(x=>x.name===pick);if(m)return m;return v.find(x=>/natural|premium|enhanced/i.test(x.name))||v.find(x=>/Google US English|Samantha|Ava|Aria|Jenny/i.test(x.name))||v.find(x=>/en-US/i.test(x.lang))||v[0]}
+function sayCode(t){return 'Code example: '+t.replace(/==/g,' equals equals ').replace(/!=/g,' not equal ').replace(/\*\*/g,' to the power of ').replace(/=/g,' equals ').replace(/#/g,' comment: ').replace(/[_]/g,' ').replace(/[()\[\]{}"'`:,]/g,' ').replace(/\n/g,'. ')}
+function ttsStop(){if('speechSynthesis' in window)speechSynthesis.cancel();TTS.on=false;document.querySelectorAll('.reading').forEach(e=>e.classList.remove('reading'));const b=document.getElementById('listen');if(b){b.textContent='🔊 Listen';b.classList.remove('on')}}
+function ttsPlay(){if(TTS.on)return ttsStop();const pane=document.querySelector('.lpane');if(!pane)return;
+const els=[...pane.children].filter(e=>!e.matches('.ltop,#hintbox,.navl')&&e.textContent.trim());let i=0;TTS.on=true;const b=document.getElementById('listen');b.textContent='⏸ Stop';b.classList.add('on');const v=ttsVoice();
+const next=()=>{document.querySelectorAll('.reading').forEach(e=>e.classList.remove('reading'));if(!TTS.on||i>=els.length)return ttsStop();const e=els[i++];
+let t=e.tagName==='PRE'?sayCode(e.textContent):e.classList.contains('task')?'Your task. '+e.textContent.replace(/^\s*Your task/,''):e.textContent;
+e.classList.add('reading');e.scrollIntoView({block:'nearest',behavior:'smooth'});const u=new SpeechSynthesisUtterance(t);if(v)u.voice=v;u.rate=TTS.rate;u.onend=next;u.onerror=next;speechSynthesis.speak(u)};
+speechSynthesis.cancel();setTimeout(next,60)}
+if('speechSynthesis' in window){speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>speechSynthesis.getVoices()}
+document.addEventListener('click',e=>{if(e.target.closest('#listen'))ttsPlay();else if(e.target.closest('#rate')){const r=[1,1.25,1.5,0.8];TTS.rate=r[(r.indexOf(TTS.rate)+1)%r.length];localStorage.setItem('sw-rate',TTS.rate);e.target.closest('#rate').textContent=TTS.rate+'×';if(TTS.on){ttsStop();ttsPlay()}}});
+addEventListener('hashchange',route);
+addEventListener('claude:export',e=>e.detail.setRows?.('#app',ALL.map(l=>({Track:l.tr.name,Lesson:l.t,Done:S.done[l.id]?'yes':'no'}))));
+stats();route();
+// warm up Python in the background
+if(window.loadPyodide)setTimeout(loadPy,300);
+}
+</script>
+</body>
+</html>
