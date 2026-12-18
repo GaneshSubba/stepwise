@@ -108,6 +108,23 @@ textarea{width:100%;min-height:300px;resize:vertical;background:var(--ed);color:
 canvas#cf{position:fixed;inset:0;pointer-events:none;z-index:30}
 footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
 footer div{max-width:1240px;margin:auto;padding:20px 16px}
+@media(min-width:901px){
+body.lm main{max-width:none;padding:14px 24px 0}
+body.lm footer{display:none}
+body.lm .bar{max-width:none;padding:8px 24px}
+body.lm .lpane p,body.lm .lpane li,body.lm .task{font-size:clamp(17px,1.2vw,20px)}
+body.lm .lpane pre{font-size:clamp(14px,1vw,17px)}
+body.lm .lesson{height:calc(100vh - var(--hh,64px) - 14px);grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);align-items:stretch;padding-bottom:14px}
+body.lm .lpane{overflow:auto;font-size:18px;padding:26px 30px}
+body.lm .lpane h1{font-size:clamp(34px,3vw,48px)}
+body.lm .ide{position:static;display:flex;flex-direction:column;min-height:0}
+body.lm .edwrap{flex:3 1 0;display:flex;flex-direction:column;min-height:0}
+body.lm .edtop{font-size:14px;padding:10px 14px}
+body.lm textarea{flex:1;min-height:0;resize:none;font-size:clamp(16px,1.15vw,20px);padding:18px}
+body.lm .acts button{font-size:17px;padding:12px 22px}
+body.lm .out{flex:2 1 0;min-height:0;overflow:auto;font-size:16px}
+body.lm .out pre{font:clamp(15px,1.05vw,18px)/1.55 "JetBrains Mono",monospace}
+}
 @media(max-width:900px){.hero,.lesson{grid-template-columns:minmax(0,1fr)}.ide{position:static}.lvl{width:70px}}
 .tut{position:fixed;right:16px;bottom:16px;z-index:15;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
 .pipbtn{width:64px;height:64px;border-radius:50%;border:0;padding:0;background:var(--ac);box-shadow:0 6px 20px rgba(0,0,0,.25);animation:bob 3s ease-in-out infinite}
@@ -440,7 +457,8 @@ const trackDone=(s,id)=>{const t=T.find(x=>x.id===id);return t.L.every(l=>s.done
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 function streak(){const set=new Set(S.days);let n=0;const d=new Date();if(!set.has(today()))d.setDate(d.getDate()-1);for(;;){const k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');if(set.has(k)){n++;d.setDate(d.getDate()-1)}else break}return n}
-function addXP(n,why){S.xp+=n;const t=today();const was=S.xpDay[t]||0;S.xpDay[t]=was+n;if(was<S.prof.goal&&S.xpDay[t]>=S.prof.goal)setTimeout(()=>{toast('Daily goal reached!',1);confetti()},900);const lv0=Math.floor((S.xp-n)/150);if(Math.floor(S.xp/150)>lv0)setTimeout(()=>{toast('Level up! You are now Level '+(Math.floor(S.xp/150)+1),1);confetti()},500);if(!S.days.includes(t))S.days.push(t);S.best=Math.max(S.best,streak());const nb=BADGES.filter(b=>!S.badges.includes(b.id)&&b.f(S));nb.forEach(b=>S.badges.push(b.id));save();stats();toast(`+${n} XP · ${why}`);nb.forEach((b,i)=>setTimeout(()=>{toast('Badge unlocked: '+b.n,1);confetti()},1600*(i+1)))}
+let AC;function sfx(k){if(localStorage.getItem('sw-sfx')==='0')return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();const t0=AC.currentTime,N={ok:[[523,0],[659,.08],[784,.16],[1047,.24]],bad:[[220,0],[185,.14]],level:[[523,0],[659,.12],[784,.24],[1047,.36],[784,.5],[1047,.6]],badge:[[1319,0],[1568,.07],[2093,.14]]}[k]||[];const ty=k==='bad'?'triangle':'sine';N.forEach(([f,d])=>{const o=AC.createOscillator(),g=AC.createGain();o.type=ty;o.frequency.value=f;const st=t0+d,len=k==='bad'?.22:.32;g.gain.setValueAtTime(0,st);g.gain.linearRampToValueAtTime(k==='bad'?.12:.18,st+.015);g.gain.exponentialRampToValueAtTime(.0001,st+len);o.connect(g).connect(AC.destination);o.start(st);o.stop(st+len+.02)})}catch(e){}}
+function addXP(n,why){S.xp+=n;const t=today();const was=S.xpDay[t]||0;S.xpDay[t]=was+n;if(was<S.prof.goal&&S.xpDay[t]>=S.prof.goal)setTimeout(()=>{toast('Daily goal reached!',1);confetti()},900);const lv0=Math.floor((S.xp-n)/150);if(Math.floor(S.xp/150)>lv0)setTimeout(()=>{toast('Level up! You are now Level '+(Math.floor(S.xp/150)+1),1);sfx('level');confetti()},500);if(!S.days.includes(t))S.days.push(t);S.best=Math.max(S.best,streak());const nb=BADGES.filter(b=>!S.badges.includes(b.id)&&b.f(S));nb.forEach(b=>S.badges.push(b.id));save();stats();toast(`+${n} XP · ${why}`);nb.forEach((b,i)=>setTimeout(()=>{toast('Badge unlocked: '+b.n,1);sfx('badge');confetti()},1600*(i+1)))}
 const lvl=()=>Math.floor(S.xp/150);
 
 /* ================= UI ================= */
@@ -533,7 +551,7 @@ else if(r.ok){const first=!S.done[l.id],h=S.hinted[l.id],xp=h===2?10:l.proj?40:2
 const i=ALL.indexOf(l),nx=ALL[i+1],nh=nx&&nx.tr===l.tr?'#l-'+nx.id:'#q-'+l.tr.id;
 $('res').innerHTML=`<div class="res ok">✓ ${['Nice work!','Nailed it!','Correct!','You got it!','Clean!'][Math.random()*5|0]}${first?` +${xp} XP`:''}<button class="pri" onclick="location.hash='${nh}'">Next →</button></div>`}
 else $('res').innerHTML=`<div class="res bad">✗ ${esc(r.msg)}</div>`;
-if(r.ok){pipFace()}else{pipFace('sad');nudge(r.err?'Got an error? Tap me and I\'ll help you read it!':'Close! Want a hint from me?')}}
+if(r.ok){sfx('ok');pipFace()}else{sfx('bad');pipFace('sad');nudge(r.err?'Got an error? Tap me and I\'ll help you read it!':'Close! Want a hint from me?')}}
 catch(e){$('out').textContent=e.message===NOPY?'Python can\'t run inside claude.ai: '+NOPY:'Could not run Python: '+e.message;if(e.message!==NOPY)pyStatus('Error')}
 b.disabled=false}
 
@@ -542,7 +560,7 @@ function quiz(qs,key,title){let i=0,score=0,locked=false;const order=qs.map(q=>{
 const draw=()=>{if(i>=order.length)return done();const q=order[i];locked=false;
 app.innerHTML=`<div class="quiz"><div class="crumb"><a href="#home">Course</a> · ${esc(title)}</div><h2>${title}</h2><div class="status">Question ${i+1} of ${order.length} · score ${score}</div><div class="qbar"><b style="width:${i/order.length*100}%"></b></div><h3>${q.q}</h3>${q.o.map((o,k)=>`<button class="opt" data-k="${k}">${o}</button>`).join('')}<div id="qx"></div></div>`;
 app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(locked)return;locked=true;const k=+b.dataset.k,ok=k===q.a;if(ok)score++;b.classList.add(ok?'r':'w');app.querySelectorAll('.opt')[q.a].classList.add('r');
-$('qx').innerHTML=`<div class="res ${ok?'ok':'bad'}" style="margin-top:12px">${ok?'✓ Correct.':'✗ Not quite.'} ${q.e}<button class="pri" id="qn">${i+1<order.length?'Next':'See results'} →</button></div>`;$('qn').onclick=()=>{i++;draw()};$('qn').focus()})};
+sfx(ok?'ok':'bad');$('qx').innerHTML=`<div class="res ${ok?'ok':'bad'}" style="margin-top:12px">${ok?'✓ Correct.':'✗ Not quite.'} ${q.e}<button class="pri" id="qn">${i+1<order.length?'Next':'See results'} →</button></div>`;$('qn').onclick=()=>{i++;draw()};$('qn').focus()})};
 const done=()=>{const p=score/order.length,prevBest=S.quiz[key];const first=prevBest==null;S.quiz[key]=Math.max(prevBest??0,p);save();
 const xp=first?score*5+(p===1?25:0):(p>prevBest?10:0);if(xp)addXP(xp,p===1?'Perfect score!':'Quiz done');if(p>=.8)confetti();
 const pass=key==='exam'?p>=.8:true;
@@ -558,17 +576,17 @@ app.innerHTML=`<section class="hero" style="grid-template-columns:auto minmax(0,
 <section class="sec grid">
 <div class="card"><h3>Today’s goal</h3><div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap"><div class="ring" style="background:conic-gradient(var(--ac) ${gp*360}deg,var(--line) 0)"><span style="background:var(--card);width:92px;height:92px;border-radius:50%;display:grid;place-items:center">${td}/${P.goal}</span></div><div><label for="pgoal">Daily XP goal</label><br><select id="pgoal" class="pin" style="width:auto">${[[20,'Chill · 20 XP'],[50,'Steady · 50 XP'],[100,'Serious · 100 XP'],[200,'Beast mode · 200 XP']].map(([v,t])=>`<option value="${v}" ${P.goal==v?'selected':''}>${t}</option>`).join('')}</select></div></div></div>
 <div class="card"><h3>You</h3><label for="pname">Display name</label><br><input id="pname" class="pin" maxlength="24" value="${esc(P.name)}" placeholder="Your name"><p style="margin:12px 0 6px">Avatar colour</p><div class="avs">${AVC.map((c,i)=>`<button data-a="${i}" class="${P.av===i?'on':''}" aria-label="Avatar colour ${i+1}"><span class="av" style="background:${c}"></span></button>`).join('')}</div></div>
-<div class="card"><h3>Theme</h3><div class="skins">${SK.map(([k,n,c,bg])=>`<button data-s="${k}" class="${P.skin===k?'on':''}" style="background:${bg};color:${k==='ember'?'#111':'#fff'}"><i style="background:${c}"></i>${n}</button>`).join('')}</div></div>${'speechSynthesis' in window?`<div class="card"><h3>Listen voice</h3><label for="vsel">Voice that reads lessons</label><select id="vsel" style="width:100%;margin:6px 0 10px"><option value="">Auto (best available)</option>${ttsVoices().map(v=>`<option ${localStorage.getItem('sw-voice')===v.name?'selected':''}>${esc(v.name)}</option>`).join('')}</select><button id="vtest">🔊 Test voice</button></div>`:''}
+<div class="card"><h3>Theme</h3><div class="skins">${SK.map(([k,n,c,bg])=>`<button data-s="${k}" class="${P.skin===k?'on':''}" style="background:${bg};color:${k==='ember'?'#111':'#fff'}"><i style="background:${c}"></i>${n}</button>`).join('')}</div></div>${'speechSynthesis' in window?`<div class="card"><h3>Listen voice</h3><label for="vsel">Voice that reads lessons</label><select id="vsel" style="width:100%;margin:6px 0 10px"><option value="">Auto (best available)</option>${ttsVoices().map(v=>`<option ${localStorage.getItem('sw-voice')===v.name?'selected':''}>${esc(v.name)}</option>`).join('')}</select><button id="vtest">🔊 Test voice</button></div>`:''}<div class="card"><h3>Sound effects</h3><label style="display:flex;gap:10px;align-items:center;cursor:pointer"><input type="checkbox" id="sfxon" ${localStorage.getItem('sw-sfx')==='0'?'':'checked'}> Play a sound when I get it right (or wrong)</label></div>
 </section>
 <div class="grid sec">${[['Total XP',S.xp],['Lessons passed',`${cnt(S)} / ${ALL.length}`],['Quizzes taken',Object.keys(S.quiz).length],['Current streak',streak()+' days'],['Best streak',S.best+' days']].map(([a,b])=>`<div class="card"><div class="status">${a}</div><div style="font:800 30px 'Sora',sans-serif">${b}</div></div>`).join('')}</div>
 <section class="sec"><h2>Badges · ${S.badges.length}/${BADGES.length}</h2><div class="badges">${BADGES.map(b=>{const g=S.badges.includes(b.id);return`<div class="bdg ${g?'got':''}">${ic(g)}<b>${b.n}</b><small>${b.d}</small></div>`}).join('')}</div></section><p style="margin-top:30px"><button id="wipe">Reset all progress</button> <span id="wq"></span></p>`;
 $('pname').oninput=e=>{P.name=e.target.value;save();stats()};
-$('pname').onchange=()=>badges();const vs=document.getElementById('vsel');if(vs){vs.onchange=()=>{localStorage.setItem('sw-voice',vs.value);ttsTest()};document.getElementById('vtest').onclick=ttsTest;if(!ttsVoices().length)speechSynthesis.onvoiceschanged=()=>{if(location.hash==='#profile')badges()}}
+$('pname').onchange=()=>badges();const sx=document.getElementById('sfxon');if(sx)sx.onchange=()=>{localStorage.setItem('sw-sfx',sx.checked?'1':'0');if(sx.checked)sfx('ok')};const vs=document.getElementById('vsel');if(vs){vs.onchange=()=>{localStorage.setItem('sw-voice',vs.value);ttsTest()};document.getElementById('vtest').onclick=ttsTest;if(!ttsVoices().length)speechSynthesis.onvoiceschanged=()=>{if(location.hash==='#profile')badges()}}
 $('pgoal').onchange=e=>{P.goal=+e.target.value;save();badges()};
 app.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{P.av=+b.dataset.a;save();stats();badges()});
 app.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{P.skin=b.dataset.s;save();skin();badges()});
 $('wipe').onclick=()=>{$('wq').innerHTML='Sure? <button id="wy">Yes, erase everything</button>';$('wy').onclick=()=>{S=FRESH();save();skin();stats();badges()}}}
-function route(){ttsStop();const h=location.hash.slice(1)||'home';cur=null;last=null;
+function route(){ttsStop();const h=location.hash.slice(1)||'home';document.body.classList.toggle('lm',h.startsWith('l-'));const hd=document.querySelector('header');if(hd)document.documentElement.style.setProperty('--hh',hd.offsetHeight+'px');cur=null;last=null;
 document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+h));
 if(h.startsWith('l-'))lesson(h.slice(2));
 else if(h.startsWith('q-')){const t=T.find(x=>x.id===h.slice(2));t?quiz(t.Q,t.id,t.name+' quiz'):home()}
